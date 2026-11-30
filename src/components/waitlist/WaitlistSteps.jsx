@@ -2,16 +2,15 @@ import React from "react";
 
 const STEPS = [
   {
-    title: "You answer a few questions",
-    body: "Tell us what you most want help with so we can shape Pomi around real needs.",
+    title: "Enter details to hear about Pomi when we launch.",
   },
   {
-    title: "You're on the list",
-    body: "A short confirmation lets you know your place is saved.",
+    title: "Help the final stages of Pomi's development.",
+    body: "Answer a few questions so that we can build Pomi around real customer needs.",
   },
   {
-    title: "Your invite arrives",
-    body: "One email when Pomi launches, with everything you need to begin.",
+    title: "Your invite arrives.",
+    body: "One email when Pomi launches, with your input shaping the final product.",
   },
 ];
 
@@ -37,9 +36,11 @@ export default function WaitlistSteps() {
               <h3 className="font-heading text-[17px] leading-snug">
                 {step.title}
               </h3>
-              <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
-                {step.body}
-              </p>
+              {step.body ? (
+                <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
+                  {step.body}
+                </p>
+              ) : null}
             </div>
           </li>
         ))}
