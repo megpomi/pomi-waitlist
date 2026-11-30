@@ -1,0 +1,81 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "plan": {
+      "type": "string",
+      "description": "Subscription plan; written by the payments webhook. Locked so a user cannot grant themselves a plan.",
+      "enum": [
+        "free",
+        "adfree_monthly",
+        "adfree_yearly"
+      ],
+      "default": "free",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "plan_started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the ad-free subscription began; written by the payments webhook. Donations build daily from here. Locked so donation accrual cannot be fabricated.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "plan_ended_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the ad-free subscription ended; written by the payments webhook. Daily donation accrual stops here. Locked so donation accrual cannot be fabricated.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "ad_views_by_month": {
+      "type": "object",
+      "description": "Ad-supported visits per calendar month, keyed \"YYYY-MM\". Each visit adds one ad view.",
+      "default": {}
+    },
+    "notify_email": {
+      "type": "boolean",
+      "description": "Whether the user wants reminder emails, such as the daily check-in prompt.",
+      "default": true
+    },
+    "notify_push": {
+      "type": "boolean",
+      "description": "Whether the user wants push notifications on their phone.",
+      "default": false
+    },
+    "period_skips": {
+      "type": "array",
+      "description": "yyyy-MM-dd days the user cleared from the period days Pomi assumes after a period start, so the assumption never returns on its own.",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    }
+  },
+  "required": [
+    "role"
+  ]
+}
