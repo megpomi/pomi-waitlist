@@ -21,13 +21,16 @@ export default function WaitlistStep() {
         <div className="mt-3 h-[4px] border-y border-foreground" />
 
         <div className="mt-10">
-          <Pomegranate size={48} />
-          <h1 className="mt-6 font-heading text-[32px] leading-tight tracking-tight">
-            Thank you for your interest in Pomi.
-          </h1>
-          <p className="mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-            The product is in the final stages of development. Join the waitlist
-            to learn when Pomi launches.
+          <div className="flex items-center justify-between gap-6">
+            <h1 className="font-heading text-[40px] leading-[1.05] tracking-tight sm:text-[56px]">
+              Join the waitlist
+            </h1>
+            <Pomegranate size="clamp(84px, 22vw, 132px)" />
+          </div>
+          <p className="mt-8 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+            Thank you for your interest in Pomi. The product is in the final
+            stages of development. Join the waitlist to learn when Pomi
+            launches.
           </p>
         </div>
 
