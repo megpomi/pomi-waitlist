@@ -15,6 +15,9 @@ const EMPTY = {
   news_opt_in: true,
   survey_opt_in: true,
   life_stage: "",
+  help_with: "",
+  hardest_now: "",
+  excited_features: [],
   currently_tracking: "",
   priorities: [],
   causes: [],
@@ -46,6 +49,9 @@ export default function Waitlist() {
       };
       if (includeAnswers) {
         payload.life_stage = form.life_stage;
+        payload.help_with = form.help_with;
+        payload.hardest_now = form.hardest_now;
+        payload.excited_features = form.excited_features;
         payload.currently_tracking = form.currently_tracking;
         payload.priorities = form.priorities;
         payload.causes = form.causes;

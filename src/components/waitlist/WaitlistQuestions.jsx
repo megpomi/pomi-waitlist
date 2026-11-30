@@ -4,6 +4,9 @@ import { AlmButton, AlmChip, Eyebrow } from "@/components/alm/Primitives";
 import ChoiceGroup from "@/components/waitlist/ChoiceGroup";
 import {
   CAUSE_CHOICES,
+  EXCITED_FEATURES,
+  HARDEST_NOW,
+  HELP_WITH,
   LIFE_STAGES,
   OPEN_QUESTIONS,
   PRIORITIES,
@@ -32,6 +35,29 @@ export default function WaitlistQuestions({
         options={LIFE_STAGES}
         value={form.life_stage}
         onChange={(value) => onChange("life_stage", value)}
+      />
+
+      <ChoiceGroup
+        title="What would you most like help with from the app?"
+        options={HELP_WITH}
+        value={form.help_with}
+        onChange={(value) => onChange("help_with", value)}
+      />
+
+      <ChoiceGroup
+        title="What feels hardest right now?"
+        options={HARDEST_NOW}
+        value={form.hardest_now}
+        onChange={(value) => onChange("hardest_now", value)}
+      />
+
+      <ChoiceGroup
+        title="Which features of the product are you most excited to use?"
+        hint="Choose as many as you like."
+        options={EXCITED_FEATURES}
+        value={form.excited_features}
+        onChange={(value) => onChange("excited_features", value)}
+        multi
       />
 
       <ChoiceGroup

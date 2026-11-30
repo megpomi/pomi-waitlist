@@ -1,6 +1,9 @@
 import React from "react";
 import { CHARITY_OPTIONS } from "@/lib/charities";
 import {
+  EXCITED_FEATURES,
+  HARDEST_NOW,
+  HELP_WITH,
   LIFE_STAGES,
   PRIORITIES,
   TRACKING_NOW,
@@ -42,11 +45,19 @@ export default function WaitlistEntry({ entry }) {
   const priorities = (entry.priorities || []).map((value) =>
     optionLabel(PRIORITIES, value)
   );
+  const excited = (entry.excited_features || []).map((value) =>
+    optionLabel(EXCITED_FEATURES, value)
+  );
 
   const answers = [
     entry.life_stage && [
       "Journey",
       optionLabel(LIFE_STAGES, entry.life_stage),
+    ],
+    entry.help_with && ["Wants help with", optionLabel(HELP_WITH, entry.help_with)],
+    entry.hardest_now && [
+      "Hardest right now",
+      optionLabel(HARDEST_NOW, entry.hardest_now),
     ],
     entry.currently_tracking && [
       "Tracks today with",
@@ -96,6 +107,13 @@ export default function WaitlistEntry({ entry }) {
             </div>
           ))}
         </dl>
+      ) : null}
+
+      {excited.length ? (
+        <div className="mt-4">
+          <p className="eyebrow text-muted-foreground">Excited to use</p>
+          <Chips items={excited} />
+        </div>
       ) : null}
 
       {priorities.length ? (

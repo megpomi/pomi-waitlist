@@ -47,6 +47,50 @@
         "gray"
       ]
     },
+    "help_with": {
+      "type": "string",
+      "title": "Wants help with",
+      "enum": [
+        "understanding_cycle",
+        "spotting_trends",
+        "personalised_insights",
+        "wellness_habits",
+        "specific_journey"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow"
+      ]
+    },
+    "hardest_now": {
+      "type": "string",
+      "title": "Hardest right now",
+      "enum": [
+        "knowing_what_to_track",
+        "staying_consistent",
+        "making_sense_of_data",
+        "finding_advice",
+        "sourcing_info"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "green",
+        "yellow"
+      ]
+    },
+    "excited_features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Excited to use"
+    },
     "currently_tracking": {
       "type": "string",
       "title": "Tracks today with",

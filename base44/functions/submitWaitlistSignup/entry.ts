@@ -22,11 +22,33 @@ const ONE_OF = {
     'exploring',
     'other',
   ],
+  help_with: [
+    'understanding_cycle',
+    'spotting_trends',
+    'personalised_insights',
+    'wellness_habits',
+    'specific_journey',
+  ],
+  hardest_now: [
+    'knowing_what_to_track',
+    'staying_consistent',
+    'making_sense_of_data',
+    'finding_advice',
+    'sourcing_info',
+  ],
   currently_tracking: ['another_app', 'paper', 'memory', 'not_tracking'],
 };
 
 const LIST_ONE_OF = {
   priorities: ['privacy', 'accuracy', 'donations', 'news', 'simplicity', 'journal'],
+  excited_features: [
+    'symptom_patterns',
+    'cycle_predictions',
+    'journalling',
+    'journey_resources',
+    'news_digest',
+    'donation_fund',
+  ],
   causes: [
     'period_poverty',
     'fertility',
@@ -120,6 +142,9 @@ export default async function (req: Request): Promise<Response> {
       news_opt_in: body?.news_opt_in !== false,
       survey_opt_in: body?.survey_opt_in === true,
       life_stage: pickOne(body?.life_stage, ONE_OF.life_stage),
+      help_with: pickOne(body?.help_with, ONE_OF.help_with),
+      hardest_now: pickOne(body?.hardest_now, ONE_OF.hardest_now),
+      excited_features: pickList(body?.excited_features, LIST_ONE_OF.excited_features),
       currently_tracking: pickOne(body?.currently_tracking, ONE_OF.currently_tracking),
       priorities: pickList(body?.priorities, LIST_ONE_OF.priorities),
       causes: pickList(body?.causes, LIST_ONE_OF.causes),

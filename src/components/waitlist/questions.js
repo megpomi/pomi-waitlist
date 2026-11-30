@@ -28,6 +28,65 @@ export const PRIORITIES = [
   { value: "journal", label: "Journaling and notes" },
 ];
 
+export const HELP_WITH = [
+  {
+    value: "understanding_cycle",
+    label: "Understanding my cycle and hormone changes better",
+  },
+  {
+    value: "spotting_trends",
+    label: "Spotting trends in my health and wellbeing",
+  },
+  {
+    value: "personalised_insights",
+    label: "Getting personalised insights such as accurate cycle predictions",
+  },
+  { value: "wellness_habits", label: "Building better wellness habits" },
+  {
+    value: "specific_journey",
+    label:
+      "Tracking a particular hormone journey (perimenopause, menopause, gender affirming, pregnancy, post-natal)",
+  },
+];
+
+export const HARDEST_NOW = [
+  { value: "knowing_what_to_track", label: "Knowing what to track" },
+  { value: "staying_consistent", label: "Staying consistent" },
+  { value: "making_sense_of_data", label: "Making sense of my data" },
+  { value: "finding_advice", label: "Finding advice I trust" },
+  { value: "sourcing_info", label: "Sourcing the information I need" },
+];
+
+export const EXCITED_FEATURES = [
+  {
+    value: "symptom_patterns",
+    label:
+      "Tracking a wide variety of symptoms to find patterns in my hormone cycles",
+  },
+  {
+    value: "cycle_predictions",
+    label: "Menstrual cycle predictions (periods and fertile windows)",
+  },
+  {
+    value: "journalling",
+    label: "Journalling using optional prompts and voice notes",
+  },
+  {
+    value: "journey_resources",
+    label:
+      "Resources for a particular hormone change journey (gender affirming, premenopausal and menopausal, pregnancy and post natal)",
+  },
+  {
+    value: "news_digest",
+    label:
+      "News and research articles relevant to my donations summarised for my ease",
+  },
+  {
+    value: "donation_fund",
+    label: "Tracking the growth of my donation fund",
+  },
+];
+
 export const CAUSE_CHOICES = CHARITY_OPTIONS.map(({ value, label }) => ({
   value,
   label,
