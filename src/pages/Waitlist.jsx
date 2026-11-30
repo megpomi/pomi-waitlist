@@ -8,7 +8,6 @@ import WaitlistDetails from "@/components/waitlist/WaitlistDetails";
 import WaitlistQuestions from "@/components/waitlist/WaitlistQuestions";
 import WaitlistThanks from "@/components/waitlist/WaitlistThanks";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
-import WaitlistFor from "@/components/waitlist/WaitlistFor";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
 import WaitlistClosing from "@/components/waitlist/WaitlistClosing";
 
@@ -160,10 +159,6 @@ export default function Waitlist() {
         <Rule className="my-10" />
 
         <WaitlistGives />
-
-        <Rule className="my-10" />
-
-        <WaitlistFor />
 
         <Rule className="my-10" />
 
