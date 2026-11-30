@@ -1,5 +1,4 @@
 import React from "react";
-import { Eyebrow } from "@/components/alm/Primitives";
 
 const STEPS = [
   {
@@ -20,8 +19,7 @@ const STEPS = [
 export default function WaitlistSteps() {
   return (
     <section>
-      <Eyebrow className="text-primary">After you join</Eyebrow>
-      <h2 className="mt-3 font-heading text-[26px] leading-tight sm:text-[30px]">
+      <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
         Coming soon, and worth the wait.
       </h2>
       <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">
