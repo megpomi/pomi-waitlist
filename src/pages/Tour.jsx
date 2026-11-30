@@ -27,10 +27,11 @@ export default function Tour() {
             What Pomi looks like, screen by screen.
           </h1>
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
-            Six screens do most of the work: your hormone journey, your causes,
-            today, your calendar, a daily news digest and your donations. Here is
-            what each one holds and what it is for, so you can see the app before
-            you make an account. Each screen below is shown with example entries.
+            Every screen has one job: the setup that makes Pomi yours, the places
+            you log your days and read them back, the causes you choose, and the
+            donations and news that follow from them. Below, each one is shown
+            with example entries, so you can see what the app holds and what it
+            is for before you make an account.
           </p>
         </section>
 
