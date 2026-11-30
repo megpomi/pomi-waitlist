@@ -1,12 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { Rule } from "@/components/alm/Primitives";
 import WaitlistIntro from "@/components/waitlist/WaitlistIntro";
 import WaitlistDetails from "@/components/waitlist/WaitlistDetails";
-import WaitlistQuestions from "@/components/waitlist/WaitlistQuestions";
-import WaitlistThanks from "@/components/waitlist/WaitlistThanks";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
 
@@ -15,70 +14,34 @@ const EMPTY = {
   email: "",
   location: "",
   news_opt_in: true,
-  life_stage: "",
-  help_with: "",
-  hardest_now: "",
-  excited_features: [],
-  currently_tracking: "",
-  priorities: [],
-  causes: [],
-  willing_to_test: null,
-  feedback: "",
-  launch_wishes: "",
-  founder_note: "",
 };
 
 export default function Waitlist() {
   const [form, setForm] = useState(EMPTY);
-  const [step, setStep] = useState("details");
-  const [answered, setAnswered] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const change = (field, value) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
-  // The form sits at the foot of the page, so each step brings it back into view.
-  const showForm = () =>
-    document
-      .getElementById("join")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  const submit = async (includeAnswers) => {
+  const submit = async (event) => {
+    event.preventDefault();
     setError("");
     setSending(true);
     try {
-      const payload = {
+      const response = await base44.functions.invoke("submitWaitlistSignup", {
         name: form.name,
         email: form.email,
         location: form.location,
         news_opt_in: form.news_opt_in,
-        survey_opt_in: includeAnswers,
-      };
-      if (includeAnswers) {
-        payload.life_stage = form.life_stage;
-        payload.help_with = form.help_with;
-        payload.hardest_now = form.hardest_now;
-        payload.excited_features = form.excited_features;
-        payload.currently_tracking = form.currently_tracking;
-        payload.priorities = form.priorities;
-        payload.causes = form.causes;
-        payload.willing_to_test = form.willing_to_test;
-        payload.feedback = form.feedback;
-        payload.launch_wishes = form.launch_wishes;
-        payload.founder_note = form.founder_note;
-      }
-      const response = await base44.functions.invoke(
-        "submitWaitlistSignup",
-        payload
-      );
+        survey_opt_in: false,
+      });
       if (response.data?.error) {
         setError(response.data.error);
         return;
       }
-      setAnswered(includeAnswers);
-      setStep("done");
-      showForm();
+      navigate("/waitlist/confirmed", { state: { form } });
     } catch (e) {
       setError(
         e?.response?.data?.error ||
@@ -87,21 +50,6 @@ export default function Waitlist() {
     } finally {
       setSending(false);
     }
-  };
-
-  const handleDetails = (event) => {
-    event.preventDefault();
-    submit(false);
-  };
-
-  const openQuestions = () => {
-    setStep("questions");
-    showForm();
-  };
-
-  const handleQuestions = (event) => {
-    event.preventDefault();
-    submit(true);
   };
 
   return (
@@ -122,51 +70,22 @@ export default function Waitlist() {
         <Rule className="my-10" />
 
         <section id="join" className="scroll-mt-8">
-          {step === "done" ? (
-            <WaitlistThanks
-              email={form.email}
-              answered={answered}
-              onAnswerQuestions={openQuestions}
+          <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
+            Join the waitlist
+          </h2>
+          <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
+            Free. Register in under a minute. One email when it's ready.
+          </p>
+
+          <div className="mt-6">
+            <WaitlistDetails
+              form={form}
+              onChange={change}
+              onSubmit={submit}
+              sending={sending}
+              error={error}
             />
-          ) : step === "questions" ? (
-            <>
-              <WaitlistQuestions
-                form={form}
-                onChange={change}
-                onSubmit={handleQuestions}
-                onSkip={() => setStep("done")}
-                sending={sending}
-                error={error}
-              />
-
-              <button
-                type="button"
-                onClick={() => setStep("done")}
-                className="mt-6 text-[13px] text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
-              >
-                Back to your confirmation
-              </button>
-            </>
-          ) : (
-            <>
-              <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
-                Join the waitlist
-              </h2>
-              <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-                Free. Register in under a minute. One email when it's ready.
-              </p>
-
-              <div className="mt-6">
-                <WaitlistDetails
-                  form={form}
-                  onChange={change}
-                  onSubmit={handleDetails}
-                  sending={sending}
-                  error={error}
-                />
-              </div>
-            </>
-          )}
+          </div>
         </section>
       </main>
 
