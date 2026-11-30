@@ -4,6 +4,7 @@ import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import TourSection from "@/components/tour/TourSection";
 import TourFrame from "@/components/tour/TourFrame";
+import JourneyMock from "@/components/tour/mocks/JourneyMock";
 import TodayMock from "@/components/tour/mocks/TodayMock";
 import CalendarMock from "@/components/tour/mocks/CalendarMock";
 import NewsMock from "@/components/tour/mocks/NewsMock";
@@ -25,10 +26,10 @@ export default function Tour() {
             What Pomi looks like, screen by screen.
           </h1>
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
-            Four screens do most of the work: today, your calendar, a daily news
-            digest and your donations. Here is what each one holds and what it is
-            for, so you can see the app before you make an account. Each screen
-            below is shown with example entries.
+            Five screens do most of the work: your hormone journey, today, your
+            calendar, a daily news digest and your donations. Here is what each
+            one holds and what it is for, so you can see the app before you make
+            an account. Each screen below is shown with example entries.
           </p>
         </section>
 
@@ -37,6 +38,22 @@ export default function Tour() {
         <div className="space-y-10">
           <TourSection
             number="01"
+            title="Your hormone journey"
+            lede="Choose what you want Pomi to track."
+            points={[
+              "Set up Pomi to track your personal hormone changes.",
+              "Update these at any point to keep Pomi with you.",
+            ]}
+          >
+            <TourFrame label="Your hormone journey">
+              <JourneyMock />
+            </TourFrame>
+          </TourSection>
+
+          <Rule />
+
+          <TourSection
+            number="02"
             title="Today"
             lede="Your day, in one place."
             points={[
@@ -53,7 +70,7 @@ export default function Tour() {
           <Rule />
 
           <TourSection
-            number="02"
+            number="03"
             title="Calendar"
             lede="Your history, at a glance."
             flip
@@ -71,7 +88,7 @@ export default function Tour() {
           <Rule />
 
           <TourSection
-            number="03"
+            number="04"
             title="In the News"
             lede="Research and reporting, without the doomscroll."
             points={[
@@ -88,7 +105,7 @@ export default function Tour() {
           <Rule />
 
           <TourSection
-            number="04"
+            number="05"
             title="Your donations"
             lede="Where the money goes."
             flip
