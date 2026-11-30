@@ -27,11 +27,12 @@ export default function Tour() {
             What Pomi looks like, screen by screen.
           </h1>
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
-            Every screen has one job: the setup that makes Pomi yours, the places
-            you log your days and read them back, the causes you choose, and the
-            donations and news that follow from them. Below, each one is shown
-            with example entries, so you can see what the app holds and what it
-            is for before you make an account.
+            The setup that makes Pomi personal to you and your health journey,
+            your day at a glance, the monthly view of your cycle to check back
+            in, the relevant news stories and research articles selected for you,
+            the donation fund you build to care for others by caring for
+            yourself. Below, each one is shown with example entries, so you can
+            see what the app holds and what it is before making your account.
           </p>
         </section>
 
