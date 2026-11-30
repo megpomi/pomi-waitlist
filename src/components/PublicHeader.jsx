@@ -1,10 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Pomegranate from "@/components/alm/Pomegranate";
+import ThemeToggle from "@/components/ThemeToggle";
 
-// Header for the public (non signed-in) pages: the mark and wordmark, the plain
-// links a visitor needs, and the way in. The secondary links step aside on
-// small screens so the row never crowds.
+// Header for the public pages: the mark and wordmark, the plain links a visitor
+// needs and the light/dark switch. The secondary links step aside on small
+// screens so the row never crowds, but the switch stays put.
 export default function PublicHeader() {
   return (
     <header
@@ -38,6 +39,7 @@ export default function PublicHeader() {
           >
             Contact us
           </Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>
