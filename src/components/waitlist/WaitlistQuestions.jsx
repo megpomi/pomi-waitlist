@@ -142,7 +142,7 @@ export default function WaitlistQuestions({
           {sending ? (
             <Loader2 className="mr-2 inline h-4 w-4 animate-spin" />
           ) : null}
-          Join the waitlist
+          Send my answers
         </AlmButton>
         <button
           type="button"
@@ -150,7 +150,7 @@ export default function WaitlistQuestions({
           disabled={sending}
           className="w-full text-[13px] text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary disabled:opacity-50"
         >
-          Skip the questions and just join
+          Skip the questions for now
         </button>
       </div>
     </form>

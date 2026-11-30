@@ -1,11 +1,12 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Pomegranate from "@/components/alm/Pomegranate";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import WaitlistNext from "@/components/waitlist/WaitlistNext";
+import WaitlistShare from "@/components/waitlist/WaitlistShare";
 
-// The end of the flow: they are on the list, and there is somewhere to go next.
-export default function WaitlistThanks() {
+// Shown the moment they join: they are in, and there is an optional next step.
+export default function WaitlistThanks({ email, answered, onAnswerQuestions }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -16,34 +17,56 @@ export default function WaitlistThanks() {
         <div>
           <Eyebrow className="text-primary">The waitlist</Eyebrow>
           <h1 className="mt-3 font-heading text-[34px] leading-[1.05] tracking-tight sm:text-[44px]">
-            You're on the list.
+            You're in.
           </h1>
         </div>
         <Pomegranate size={72} className="hidden sm:block" />
       </div>
 
-      <Rule className="my-8" />
-
-      <p className="max-w-md text-[15px] leading-relaxed text-muted-foreground">
-        Thank you for your interest in Pomi. We'll write to you the moment it
-        launches, and if you offered to answer our questions, we'll be in touch
-        about those too.
+      <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+        Congratulations! You've joined the Pomi waitlist, so you'll be among the
+        first to hear when the app is ready. Thanks for wanting a kinder way to
+        understand your health.
       </p>
 
-      <div className="mt-8 flex flex-wrap gap-4">
-        <Link
-          to="/tour"
-          className="inline-flex h-12 items-center justify-center rounded-[3px] bg-primary px-8 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
-        >
-          Take the tour
-        </Link>
-        <Link
-          to="/"
-          className="inline-flex h-12 items-center justify-center rounded-[3px] border border-foreground/25 px-8 font-heading text-[16px] tracking-wide text-foreground transition-colors hover:bg-secondary"
-        >
-          Back to the start
-        </Link>
-      </div>
+      {email ? (
+        <p className="mt-3 text-[13px] text-muted-foreground">
+          We've saved your spot against{" "}
+          <span className="text-foreground">{email}</span>. Keep an eye on that
+          inbox.
+        </p>
+      ) : null}
+
+      <Rule className="my-8" />
+
+      {answered ? (
+        <p className="max-w-md text-[14.5px] leading-relaxed text-muted-foreground">
+          Thank you for answering our questions. Your answers are saved, and
+          they'll shape how Pomi is built before launch.
+        </p>
+      ) : (
+        <div className="max-w-md">
+          <h2 className="font-heading text-[19px] leading-snug sm:text-[21px]">
+            Would you like to help in the development of Pomi by answering a few
+            questions?
+          </h2>
+          <button
+            type="button"
+            onClick={onAnswerQuestions}
+            className="mt-3 font-heading text-[15px] text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+          >
+            Answer the questions
+          </button>
+        </div>
+      )}
+
+      <Rule className="my-8" />
+
+      <WaitlistNext />
+
+      <Rule className="my-8" />
+
+      <WaitlistShare />
     </motion.div>
   );
 }

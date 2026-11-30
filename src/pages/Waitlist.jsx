@@ -15,7 +15,6 @@ const EMPTY = {
   email: "",
   location: "",
   news_opt_in: true,
-  survey_opt_in: true,
   life_stage: "",
   help_with: "",
   hardest_now: "",
@@ -32,6 +31,7 @@ const EMPTY = {
 export default function Waitlist() {
   const [form, setForm] = useState(EMPTY);
   const [step, setStep] = useState("details");
+  const [answered, setAnswered] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
@@ -76,6 +76,7 @@ export default function Waitlist() {
         setError(response.data.error);
         return;
       }
+      setAnswered(includeAnswers);
       setStep("done");
       showForm();
     } catch (e) {
@@ -90,13 +91,12 @@ export default function Waitlist() {
 
   const handleDetails = (event) => {
     event.preventDefault();
-    setError("");
-    if (form.survey_opt_in) {
-      setStep("questions");
-      showForm();
-      return;
-    }
     submit(false);
+  };
+
+  const openQuestions = () => {
+    setStep("questions");
+    showForm();
   };
 
   const handleQuestions = (event) => {
@@ -123,48 +123,48 @@ export default function Waitlist() {
 
         <section id="join" className="scroll-mt-8">
           {step === "done" ? (
-            <WaitlistThanks />
+            <WaitlistThanks
+              email={form.email}
+              answered={answered}
+              onAnswerQuestions={openQuestions}
+            />
+          ) : step === "questions" ? (
+            <>
+              <WaitlistQuestions
+                form={form}
+                onChange={change}
+                onSubmit={handleQuestions}
+                onSkip={() => setStep("done")}
+                sending={sending}
+                error={error}
+              />
+
+              <button
+                type="button"
+                onClick={() => setStep("done")}
+                className="mt-6 text-[13px] text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
+              >
+                Back to your confirmation
+              </button>
+            </>
           ) : (
             <>
               <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
                 Join the waitlist
               </h2>
-              {step === "details" ? (
-                <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-                  Free. Register in under a minute. One email when it's ready.
-                </p>
-              ) : null}
+              <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
+                Free. Register in under a minute. One email when it's ready.
+              </p>
 
               <div className="mt-6">
-                {step === "details" ? (
-                  <WaitlistDetails
-                    form={form}
-                    onChange={change}
-                    onSubmit={handleDetails}
-                    sending={sending}
-                    error={error}
-                  />
-                ) : (
-                  <WaitlistQuestions
-                    form={form}
-                    onChange={change}
-                    onSubmit={handleQuestions}
-                    onSkip={() => submit(false)}
-                    sending={sending}
-                    error={error}
-                  />
-                )}
+                <WaitlistDetails
+                  form={form}
+                  onChange={change}
+                  onSubmit={handleDetails}
+                  sending={sending}
+                  error={error}
+                />
               </div>
-
-              {step === "questions" ? (
-                <button
-                  type="button"
-                  onClick={() => setStep("details")}
-                  className="mt-6 text-[13px] text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
-                >
-                  Back to your details
-                </button>
-              ) : null}
             </>
           )}
         </section>
