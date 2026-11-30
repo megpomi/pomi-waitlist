@@ -38,12 +38,6 @@ export default function PublicHeader() {
           >
             Contact us
           </Link>
-          <Link
-            to="/login"
-            className="font-heading italic text-primary underline underline-offset-4"
-          >
-            Sign in
-          </Link>
         </nav>
       </div>
     </header>

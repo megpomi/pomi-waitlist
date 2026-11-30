@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useState } from "react";
 import { Sparkles } from "lucide-react";
 import { CHARITY_OPTIONS } from "@/lib/charities";
 import {
@@ -8,14 +7,10 @@ import {
   addFocus,
   removeFocus,
 } from "@/lib/tracking";
-import {
-  clearOnboardingDraft,
-  writeOnboardingDraft,
-} from "@/lib/onboardingDraft";
 import { AlmButton } from "@/components/alm/Primitives";
 import ChoiceCard from "@/components/onboarding/ChoiceCard";
 import IntroStep from "@/components/onboarding/IntroStep";
-import AccountStep from "@/components/onboarding/AccountStep";
+import WaitlistStep from "@/components/onboarding/WaitlistStep";
 import TrackingDependencyNote from "@/components/tracking/TrackingDependencyNote";
 
 // Cycle tracking starts switched on — Pomi is a cycle tracker first — and can be
@@ -24,7 +19,6 @@ const ALWAYS_TRACKED = CYCLE_FOCUS;
 
 export default function OnboardingQuestionnaire({
   draft,
-  onComplete,
   startAtQuestionnaire = false,
 }) {
   const [step, setStep] = useState(startAtQuestionnaire ? 1 : 0);
@@ -37,32 +31,6 @@ export default function OnboardingQuestionnaire({
   const [charityInterests, setCharityInterests] = useState(
     draft?.charity_interests || []
   );
-  const [restoring, setRestoring] = useState(Boolean(draft));
-
-  // Back from Google/Apple sign-in: the account exists now, so save the answers
-  // chosen before the redirect and pick the flow up where it left off.
-  useEffect(() => {
-    if (!draft) return;
-    base44.auth
-      .updateMe({
-        tracking_focus: draft.tracking_focus,
-        charity_interests: draft.charity_interests,
-        preferred_name: draft.preferred_name,
-      })
-      .then(() => {
-        clearOnboardingDraft();
-        setRestoring(false);
-        // The account is made, so the dashboard takes over from here.
-        onComplete(draft.tracking_focus);
-      })
-      .catch(() => {
-        clearOnboardingDraft();
-        setRestoring(false);
-        setStep(1);
-      });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const toggle = (setter) => (value) =>
     setter((prev) =>
       prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
@@ -75,21 +43,6 @@ export default function OnboardingQuestionnaire({
     setCharityInterests(
       allCharitiesSelected ? [] : CHARITY_OPTIONS.map((o) => o.value)
     );
-
-  // Answers are parked before leaving this page, so the account that gets
-  // created (Google/Apple/Facebook or email) can pick them up straight after.
-  const handleAccountReady = (name, provider) => {
-    writeOnboardingDraft({
-      preferred_name: name,
-      tracking_focus: trackingFocus,
-      charity_interests: charityInterests,
-    });
-    if (provider) {
-      base44.auth.loginWithProvider(provider, "/");
-    } else {
-      window.location.href = "/";
-    }
-  };
 
   const isFirst = step === 1;
   const options = isFirst ? TRACKING_OPTIONS : CHARITY_OPTIONS;
@@ -104,22 +57,12 @@ export default function OnboardingQuestionnaire({
     );
   };
 
-  if (restoring) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center bg-background">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-pomegranate-100 border-t-pomegranate-600" />
-      </div>
-    );
-  }
-
   if (step === 0) {
     return <IntroStep onStart={() => setStep(1)} />;
   }
 
   if (step === 3) {
-    return (
-      <AccountStep onBack={() => setStep(2)} onContinue={handleAccountReady} />
-    );
+    return <WaitlistStep />;
   }
 
   return (

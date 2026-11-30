@@ -58,10 +58,6 @@ export default function Start() {
     <OnboardingQuestionnaire
       draft={draft}
       startAtQuestionnaire={startAtQuestionnaire}
-      onComplete={(focus) => {
-        clearOnboardingDraft();
-        setUser((prev) => ({ ...prev, tracking_focus: focus }));
-      }}
     />
   );
 }
