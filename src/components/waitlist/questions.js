@@ -33,6 +33,22 @@ export const CAUSE_CHOICES = CHARITY_OPTIONS.map(({ value, label }) => ({
   label,
 }));
 
+// The questions answered in the visitor's own words, shared by the form and the
+// report so a question reads the same in both.
+export const OPEN_QUESTIONS = [
+  {
+    field: "launch_wishes",
+    title: "Anything else you'd want to see from the app when it launches?",
+    placeholder: "Anything at all.",
+  },
+  {
+    field: "founder_note",
+    title:
+      "Anything else you just want to share with the founder and product developer?",
+    placeholder: "Whatever you'd like to pass on.",
+  },
+];
+
 export function optionLabel(options, value) {
   return options.find((option) => option.value === value)?.label || value;
 }

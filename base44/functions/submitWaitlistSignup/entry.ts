@@ -3,7 +3,14 @@ import { callerIdentity, withinLimit } from '../../shared/rateLimit.ts';
 
 // Public waitlist form: anyone can join without an account. Entries are stored
 // admin-only; only the shape is validated here and nothing else is trusted.
-const LIMITS = { name: 80, email: 160, location: 120, feedback: 2000 };
+const LIMITS = {
+  name: 80,
+  email: 160,
+  location: 120,
+  feedback: 2000,
+  launch_wishes: 2000,
+  founder_note: 2000,
+};
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ONE_OF = {
@@ -70,6 +77,8 @@ export default async function (req: Request): Promise<Response> {
     const email = clean(body?.email, LIMITS.email).toLowerCase();
     const location = clean(body?.location, LIMITS.location);
     const feedback = clean(body?.feedback, LIMITS.feedback);
+    const launch_wishes = clean(body?.launch_wishes, LIMITS.launch_wishes);
+    const founder_note = clean(body?.founder_note, LIMITS.founder_note);
 
     if (!name || !email) {
       return Response.json({ error: 'Please add your name and email.' }, { status: 400 });
@@ -117,6 +126,8 @@ export default async function (req: Request): Promise<Response> {
       willing_to_test:
         typeof body?.willing_to_test === 'boolean' ? body.willing_to_test : undefined,
       feedback,
+      launch_wishes,
+      founder_note,
       source: 'website',
     });
 

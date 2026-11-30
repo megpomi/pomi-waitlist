@@ -112,14 +112,20 @@ export default function WaitlistEntry({ entry }) {
         </div>
       ) : null}
 
-      {entry.feedback ? (
-        <div className="mt-4 border-t border-border pt-3">
-          <p className="eyebrow text-muted-foreground">In their words</p>
-          <p className="mt-1.5 whitespace-pre-line text-[13.5px] leading-relaxed text-foreground">
-            {entry.feedback}
-          </p>
-        </div>
-      ) : null}
+      {[
+        ["In their words", entry.feedback],
+        ["Wants to see at launch", entry.launch_wishes],
+        ["For the founder", entry.founder_note],
+      ]
+        .filter(([, text]) => text)
+        .map(([label, text]) => (
+          <div key={label} className="mt-4 border-t border-border pt-3">
+            <p className="eyebrow text-muted-foreground">{label}</p>
+            <p className="mt-1.5 whitespace-pre-line text-[13.5px] leading-relaxed text-foreground">
+              {text}
+            </p>
+          </div>
+        ))}
     </article>
   );
 }

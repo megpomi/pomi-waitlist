@@ -20,6 +20,8 @@ const EMPTY = {
   causes: [],
   willing_to_test: null,
   feedback: "",
+  launch_wishes: "",
+  founder_note: "",
 };
 
 export default function Waitlist() {
@@ -49,6 +51,8 @@ export default function Waitlist() {
         payload.causes = form.causes;
         payload.willing_to_test = form.willing_to_test;
         payload.feedback = form.feedback;
+        payload.launch_wishes = form.launch_wishes;
+        payload.founder_note = form.founder_note;
       }
       const response = await base44.functions.invoke(
         "submitWaitlistSignup",

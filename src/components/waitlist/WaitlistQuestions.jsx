@@ -5,6 +5,7 @@ import ChoiceGroup from "@/components/waitlist/ChoiceGroup";
 import {
   CAUSE_CHOICES,
   LIFE_STAGES,
+  OPEN_QUESTIONS,
   PRIORITIES,
   TRACKING_NOW,
 } from "@/components/waitlist/questions";
@@ -91,6 +92,22 @@ export default function WaitlistQuestions({
           placeholder="Anything at all."
         />
       </section>
+
+      {OPEN_QUESTIONS.map((question) => (
+        <section key={question.field}>
+          <h3 className="font-heading text-[17px] leading-snug">
+            {question.title}
+          </h3>
+          <textarea
+            value={form[question.field]}
+            onChange={(event) => onChange(question.field, event.target.value)}
+            maxLength={2000}
+            rows={4}
+            className="mt-3 w-full rounded-[3px] border border-input bg-card px-3 py-2 text-[14px] leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+            placeholder={question.placeholder}
+          />
+        </section>
+      ))}
 
       {error ? <p className="text-[13px] text-destructive">{error}</p> : null}
 

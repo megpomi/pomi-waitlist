@@ -88,6 +88,16 @@
       "title": "Feedback",
       "maxLength": 2000
     },
+    "launch_wishes": {
+      "type": "string",
+      "title": "Wants to see at launch",
+      "maxLength": 2000
+    },
+    "founder_note": {
+      "type": "string",
+      "title": "Note for the founder",
+      "maxLength": 2000
+    },
     "source": {
       "type": "string",
       "title": "Source"
