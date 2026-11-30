@@ -31,7 +31,7 @@ export default function About() {
               with a subscription, and no card needed to begin.
             </p>
             <Link
-              to="/?start=questionnaire"
+              to="/waitlist"
               className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-[3px] bg-primary px-6 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
             >
               Start with Pomi
