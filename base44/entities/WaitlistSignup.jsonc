@@ -1,0 +1,122 @@
+{
+  "name": "WaitlistSignup",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Name",
+      "maxLength": 80
+    },
+    "email": {
+      "type": "string",
+      "title": "Email",
+      "maxLength": 160
+    },
+    "location": {
+      "type": "string",
+      "title": "Location",
+      "maxLength": 120
+    },
+    "news_opt_in": {
+      "type": "boolean",
+      "default": true,
+      "title": "Wants launch news"
+    },
+    "survey_opt_in": {
+      "type": "boolean",
+      "default": false,
+      "title": "Happy to answer questions"
+    },
+    "life_stage": {
+      "type": "string",
+      "title": "Journey",
+      "enum": [
+        "tracking_cycle",
+        "trying_to_conceive",
+        "avoiding_pregnancy",
+        "perimenopause",
+        "exploring",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "purple",
+        "yellow",
+        "green",
+        "gray"
+      ]
+    },
+    "currently_tracking": {
+      "type": "string",
+      "title": "Tracks today with",
+      "enum": [
+        "another_app",
+        "paper",
+        "memory",
+        "not_tracking"
+      ],
+      "enumColors": [
+        "blue",
+        "gray",
+        "yellow",
+        "purple"
+      ]
+    },
+    "priorities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "What matters most"
+    },
+    "causes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "title": "Causes chosen"
+    },
+    "willing_to_test": {
+      "type": "boolean",
+      "title": "Willing to test before launch"
+    },
+    "feedback": {
+      "type": "string",
+      "title": "Feedback",
+      "maxLength": 2000
+    },
+    "source": {
+      "type": "string",
+      "title": "Source"
+    }
+  },
+  "required": [
+    "name",
+    "email"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

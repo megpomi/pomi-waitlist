@@ -1,10 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Pomegranate from "@/components/alm/Pomegranate";
 
 // Pomi is not open yet: the answers are the end of the flow, and the way
 // forward is the waitlist rather than an account.
-const WAITLIST_URL = "https://megan-8ogrleid.scoreapp.com";
 
 export default function WaitlistStep() {
   return (
@@ -34,12 +34,12 @@ export default function WaitlistStep() {
           </p>
         </div>
 
-        <a
-          href={WAITLIST_URL}
+        <Link
+          to="/waitlist"
           className="mt-8 inline-flex h-12 items-center justify-center rounded-[3px] bg-primary px-8 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors duration-200 hover:bg-pomegranate-700 active:scale-[0.99]"
         >
           Join the waitlist
-        </a>
+        </Link>
       </motion.div>
     </div>
   );

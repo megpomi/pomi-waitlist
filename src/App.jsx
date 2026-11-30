@@ -33,6 +33,8 @@ import About from '@/pages/About';
 import Tour from '@/pages/Tour';
 import Contact from '@/pages/Contact';
 import Unsubscribe from '@/pages/Unsubscribe';
+import Waitlist from '@/pages/Waitlist';
+import WaitlistReport from '@/pages/WaitlistReport';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -83,6 +85,7 @@ const AuthenticatedApp = () => {
           <Route path="/tour" element={<Tour />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
+          <Route path="/waitlist" element={<Waitlist />} />
           <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
             <Route path="/calendar" element={<CycleCalendar />} />
             <Route path="/log-period" element={<LogPeriod />} />
@@ -96,6 +99,7 @@ const AuthenticatedApp = () => {
             <Route path="/mission" element={<Mission />} />
             <Route path="/donations" element={<Donations />} />
             <Route path="/news" element={<InTheNews />} />
+            <Route path="/waitlist-report" element={<WaitlistReport />} />
           </Route>
           <Route path="*" element={<PageNotFound />} />
         </Routes>

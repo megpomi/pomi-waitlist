@@ -1,0 +1,142 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { callerIdentity, withinLimit } from '../../shared/rateLimit.ts';
+
+// Public waitlist form: anyone can join without an account. Entries are stored
+// admin-only; only the shape is validated here and nothing else is trusted.
+const LIMITS = { name: 80, email: 160, location: 120, feedback: 2000 };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const ONE_OF = {
+  life_stage: [
+    'tracking_cycle',
+    'trying_to_conceive',
+    'avoiding_pregnancy',
+    'perimenopause',
+    'exploring',
+    'other',
+  ],
+  currently_tracking: ['another_app', 'paper', 'memory', 'not_tracking'],
+};
+
+const LIST_ONE_OF = {
+  priorities: ['privacy', 'accuracy', 'donations', 'news', 'simplicity', 'journal'],
+  causes: [
+    'period_poverty',
+    'fertility',
+    'cancer',
+    'endometriosis',
+    'pmos',
+    'trans_aid',
+    'violence_survivors',
+  ],
+};
+
+function clean(value, max) {
+  return String(value ?? '').trim().slice(0, max);
+}
+
+function pickOne(value, allowed) {
+  const text = String(value ?? '').trim();
+  return allowed.includes(text) ? text : '';
+}
+
+function pickList(value, allowed) {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.map((item) => String(item)).filter((item) => allowed.includes(item)))];
+}
+
+// Drops the answers that were left blank, so a later visit never erases an
+// answer given the first time.
+function answeredOnly(entry) {
+  const patch = {};
+  Object.entries(entry).forEach(([key, value]) => {
+    if (value === undefined || value === null || value === '') return;
+    if (Array.isArray(value) && value.length === 0) return;
+    patch[key] = value;
+  });
+  return patch;
+}
+
+export default async function (req: Request): Promise<Response> {
+  try {
+    if (req.method !== 'POST') {
+      return Response.json({ error: 'Method not allowed' }, { status: 405 });
+    }
+
+    const base44 = createClientFromRequest(req);
+    const body = await req.json().catch(() => ({}));
+
+    const name = clean(body?.name, LIMITS.name);
+    const email = clean(body?.email, LIMITS.email).toLowerCase();
+    const location = clean(body?.location, LIMITS.location);
+    const feedback = clean(body?.feedback, LIMITS.feedback);
+
+    if (!name || !email) {
+      return Response.json({ error: 'Please add your name and email.' }, { status: 400 });
+    }
+    if (!EMAIL_PATTERN.test(email)) {
+      return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
+    }
+
+    const caller = await withinLimit(base44, {
+      kind: 'waitlist',
+      identity: callerIdentity(req, null),
+      limit: 5,
+      windowMinutes: 60,
+    });
+    if (!caller.allowed) {
+      return Response.json(
+        { error: 'You have already joined a few times. Please try again in an hour.' },
+        { status: 429 }
+      );
+    }
+
+    const everyone = await withinLimit(base44, {
+      kind: 'waitlist-total',
+      identity: 'app',
+      limit: 120,
+      windowMinutes: 60,
+    });
+    if (!everyone.allowed) {
+      return Response.json(
+        { error: 'The waitlist is very busy right now. Please try again shortly.' },
+        { status: 429 }
+      );
+    }
+
+    const entry = answeredOnly({
+      name,
+      email,
+      location,
+      news_opt_in: body?.news_opt_in !== false,
+      survey_opt_in: body?.survey_opt_in === true,
+      life_stage: pickOne(body?.life_stage, ONE_OF.life_stage),
+      currently_tracking: pickOne(body?.currently_tracking, ONE_OF.currently_tracking),
+      priorities: pickList(body?.priorities, LIST_ONE_OF.priorities),
+      causes: pickList(body?.causes, LIST_ONE_OF.causes),
+      willing_to_test:
+        typeof body?.willing_to_test === 'boolean' ? body.willing_to_test : undefined,
+      feedback,
+      source: 'website',
+    });
+
+    const matches = await base44.asServiceRole.entities.WaitlistSignup.filter({ email });
+    const prior = Array.isArray(matches) ? matches[0] : matches?.items?.[0];
+
+    // Someone who signs up twice keeps one entry: the newest answers are added
+    // to the ones they gave before.
+    if (prior) {
+      await base44.asServiceRole.entities.WaitlistSignup.update(prior.id, entry);
+      return Response.json({ ok: true, updated: true });
+    }
+
+    await base44.asServiceRole.entities.WaitlistSignup.create(entry);
+    return Response.json({ ok: true });
+  } catch (error) {
+    console.error('submitWaitlistSignup failed', error);
+    return Response.json(
+      { error: 'Something went wrong adding you to the waitlist.' },
+      { status: 500 }
+    );
+  }
+}

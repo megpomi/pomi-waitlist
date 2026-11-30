@@ -1,0 +1,50 @@
+import React from "react";
+import { AlmChip } from "@/components/alm/Primitives";
+
+// One question: a row of chips, single answer or several.
+export default function ChoiceGroup({
+  title,
+  hint,
+  options,
+  value,
+  onChange,
+  multi = false,
+}) {
+  const isOn = (choice) =>
+    multi ? Array.isArray(value) && value.includes(choice) : value === choice;
+
+  const toggle = (choice) => {
+    if (!multi) {
+      onChange(value === choice ? "" : choice);
+      return;
+    }
+    const list = Array.isArray(value) ? value : [];
+    onChange(
+      list.includes(choice)
+        ? list.filter((item) => item !== choice)
+        : [...list, choice]
+    );
+  };
+
+  return (
+    <section>
+      <h3 className="font-heading text-[17px] leading-snug">{title}</h3>
+      {hint ? (
+        <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+          {hint}
+        </p>
+      ) : null}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((option) => (
+          <AlmChip
+            key={option.value}
+            on={isOn(option.value)}
+            onClick={() => toggle(option.value)}
+          >
+            {option.label}
+          </AlmChip>
+        ))}
+      </div>
+    </section>
+  );
+}
