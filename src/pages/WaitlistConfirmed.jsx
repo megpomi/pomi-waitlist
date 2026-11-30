@@ -17,7 +17,7 @@ export default function WaitlistConfirmed() {
     <div className="flex min-h-screen flex-col bg-background">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
+      <main className="flex-1">
         <WaitlistThanks
           email={form.email}
           onAnswerQuestions={() =>

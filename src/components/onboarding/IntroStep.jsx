@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import PublicBand from "@/components/public/PublicBand";
 import Pomegranate from "@/components/alm/Pomegranate";
 import { AlmButton } from "@/components/alm/Primitives";
 
@@ -25,16 +26,22 @@ export default function IntroStep() {
     <div className="flex min-h-screen flex-col bg-background">
       <PublicHeader />
 
-      <main className="flex flex-1 items-center justify-center px-6 py-10">
-        <div className="w-full max-w-xl">
+      <main className="flex flex-1 flex-col">
+        <PublicBand
+          glow
+          width="tight"
+          className="flex flex-1 flex-col justify-center"
+        >
           <motion.div layout className="flex flex-col items-start">
             <motion.div layout transition={{ duration: 0.6, ease: "easeInOut" }}>
               {/* Sized in viewport units only: a percentage here would resolve
                   against a shrink-to-fit parent and collapse the mark. */}
-              <Pomegranate
-                className="hero-mark"
-                size={revealed ? "min(26vh, 240px)" : "min(36vh, 320px)"}
-              />
+              <div className="rounded-2xl bg-card p-3 shadow-sm ring-1 ring-foreground/5">
+                <Pomegranate
+                  className="hero-mark"
+                  size={revealed ? "min(24vh, 210px)" : "min(32vh, 280px)"}
+                />
+              </div>
             </motion.div>
           </motion.div>
 
@@ -44,7 +51,7 @@ export default function IntroStep() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
             >
-              <h1 className="mt-6 font-heading text-[38px] leading-[1.05] tracking-tight sm:text-[44px]">
+              <h1 className="mt-8 font-heading text-[38px] leading-[1.05] tracking-tight sm:text-[46px]">
                 Welcome to Pomi
               </h1>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted-foreground">
@@ -60,7 +67,7 @@ export default function IntroStep() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <ul className="mt-7 space-y-3 text-[14px] leading-relaxed">
+              <ul className="mt-8 space-y-3 text-[14px] leading-relaxed">
                 {points.map((t) => (
                   <li key={t} className="flex items-baseline gap-3">
                     <span className="h-px w-4 shrink-0 bg-primary" />
@@ -69,12 +76,12 @@ export default function IntroStep() {
                 ))}
               </ul>
 
-              <div className="mt-8">
+              <div className="mt-10">
                 <AlmButton onClick={() => navigate("/about")}>Learn more</AlmButton>
               </div>
             </motion.div>
           )}
-        </div>
+        </PublicBand>
       </main>
 
       <PublicFooter />

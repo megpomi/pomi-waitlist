@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
-import { Rule } from "@/components/alm/Primitives";
+import PublicBand from "@/components/public/PublicBand";
 import WaitlistIntro from "@/components/waitlist/WaitlistIntro";
 import WaitlistDetails from "@/components/waitlist/WaitlistDetails";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
@@ -56,20 +56,20 @@ export default function Waitlist() {
     <div className="flex min-h-screen flex-col bg-background">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
-        <WaitlistIntro />
+      <main className="flex-1">
+        <PublicBand glow>
+          <WaitlistIntro />
+        </PublicBand>
 
-        <Rule className="my-8" />
+        <PublicBand tone="tint">
+          <WaitlistGives />
+        </PublicBand>
 
-        <WaitlistGives />
+        <PublicBand>
+          <WaitlistSteps />
+        </PublicBand>
 
-        <Rule className="my-10" />
-
-        <WaitlistSteps />
-
-        <Rule className="my-10" />
-
-        <section id="join" className="scroll-mt-8">
+        <PublicBand tone="tint" id="join" className="scroll-mt-8">
           <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
             Join the waitlist
           </h2>
@@ -86,7 +86,7 @@ export default function Waitlist() {
               error={error}
             />
           </div>
-        </section>
+        </PublicBand>
       </main>
 
       <PublicFooter />
