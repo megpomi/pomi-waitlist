@@ -70,7 +70,7 @@ export default function IntroStep() {
               </ul>
 
               <div className="mt-8">
-                <AlmButton onClick={() => navigate("/tour")}>Learn more</AlmButton>
+                <AlmButton onClick={() => navigate("/about")}>Learn more</AlmButton>
               </div>
             </motion.div>
           )}
