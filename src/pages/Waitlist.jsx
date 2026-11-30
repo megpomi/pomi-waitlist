@@ -9,7 +9,6 @@ import WaitlistQuestions from "@/components/waitlist/WaitlistQuestions";
 import WaitlistThanks from "@/components/waitlist/WaitlistThanks";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
-import WaitlistClosing from "@/components/waitlist/WaitlistClosing";
 
 const EMPTY = {
   name: "",
@@ -38,6 +37,12 @@ export default function Waitlist() {
 
   const change = (field, value) =>
     setForm((prev) => ({ ...prev, [field]: value }));
+
+  // The form sits at the foot of the page, so each step brings it back into view.
+  const showForm = () =>
+    document
+      .getElementById("join")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const submit = async (includeAnswers) => {
     setError("");
@@ -72,7 +77,7 @@ export default function Waitlist() {
         return;
       }
       setStep("done");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showForm();
     } catch (e) {
       setError(
         e?.response?.data?.error ||
@@ -88,7 +93,7 @@ export default function Waitlist() {
     setError("");
     if (form.survey_opt_in) {
       setStep("questions");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showForm();
       return;
     }
     submit(false);
@@ -107,6 +112,14 @@ export default function Waitlist() {
         <WaitlistIntro />
 
         <Rule className="my-8" />
+
+        <WaitlistGives />
+
+        <Rule className="my-10" />
+
+        <WaitlistSteps />
+
+        <Rule className="my-10" />
 
         <section id="join" className="scroll-mt-8">
           {step === "done" ? (
@@ -155,18 +168,6 @@ export default function Waitlist() {
             </>
           )}
         </section>
-
-        <Rule className="my-10" />
-
-        <WaitlistGives />
-
-        <Rule className="my-10" />
-
-        <WaitlistSteps />
-
-        <Rule className="my-10" />
-
-        <WaitlistClosing />
       </main>
 
       <PublicFooter />
