@@ -22,20 +22,20 @@ const ITEMS = [
 // What the app offers, above the fold and in plain terms.
 export default function WaitlistGives() {
   return (
-    <section className="text-center">
+    <section>
       <Eyebrow className="text-primary">What Pomi gives you</Eyebrow>
-      <h2 className="mx-auto mt-3 max-w-lg font-heading text-[26px] leading-tight sm:text-[30px]">
+      <h2 className="mt-3 font-heading text-[26px] leading-tight sm:text-[30px]">
         A thoughtful way to know your own patterns.
       </h2>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-6 space-y-4">
         {ITEMS.map((item) => (
-          <div key={item.title} className="border border-border bg-card p-5">
+          <div key={item.title} className="border border-border bg-card p-6">
             <Eyebrow className="text-muted-foreground">{item.eyebrow}</Eyebrow>
-            <h3 className="mt-2 font-heading text-[18px] leading-snug">
+            <h3 className="mt-2 font-heading text-[19px] leading-snug">
               {item.title}
             </h3>
-            <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
               {item.body}
             </p>
           </div>
