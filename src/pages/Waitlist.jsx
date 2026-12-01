@@ -9,6 +9,7 @@ import WaitlistDetails from "@/components/waitlist/WaitlistDetails";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
 import WaitlistShare from "@/components/waitlist/WaitlistShare";
+import { rememberWaitlistForm } from "@/lib/waitlistDraft";
 
 const EMPTY = {
   first_name: "",
@@ -50,6 +51,8 @@ export default function Waitlist() {
         setError(response.data.error);
         return;
       }
+      // Remembered on the device so the questions can be picked up later.
+      rememberWaitlistForm(form);
       navigate("/waitlist/confirmed", { state: { form } });
     } catch (e) {
       setError(

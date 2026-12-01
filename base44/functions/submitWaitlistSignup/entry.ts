@@ -99,6 +99,11 @@ export default async function (req: Request): Promise<Response> {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
 
+    // The optional questions are saved one answer at a time, so someone who
+    // leaves partway through keeps what they gave. Those saves only ever top up
+    // an entry that already exists.
+    const partial = body?.partial === true;
+
     const email = clean(body?.email, LIMITS.email).toLowerCase();
     const city = clean(body?.city, LIMITS.city);
     const country = clean(body?.country, LIMITS.country);
@@ -132,29 +137,35 @@ export default async function (req: Request): Promise<Response> {
     }
 
     const caller = await withinLimit(base44, {
-      kind: 'waitlist',
+      kind: partial ? 'waitlist-answers' : 'waitlist',
       identity: callerIdentity(req, null),
-      limit: 5,
+      limit: partial ? 60 : 5,
       windowMinutes: 60,
     });
     if (!caller.allowed) {
       return Response.json(
-        { error: 'You have already joined a few times. Please try again in an hour.' },
+        {
+          error: partial
+            ? 'Your answers are kept as you go. Please try again in an hour.'
+            : 'You have already joined a few times. Please try again in an hour.',
+        },
         { status: 429 }
       );
     }
 
-    const everyone = await withinLimit(base44, {
-      kind: 'waitlist-total',
-      identity: 'app',
-      limit: 120,
-      windowMinutes: 60,
-    });
-    if (!everyone.allowed) {
-      return Response.json(
-        { error: 'The waitlist is very busy right now. Please try again shortly.' },
-        { status: 429 }
-      );
+    if (!partial) {
+      const everyone = await withinLimit(base44, {
+        kind: 'waitlist-total',
+        identity: 'app',
+        limit: 120,
+        windowMinutes: 60,
+      });
+      if (!everyone.allowed) {
+        return Response.json(
+          { error: 'The waitlist is very busy right now. Please try again shortly.' },
+          { status: 429 }
+        );
+      }
     }
 
     const entry = answeredOnly({
@@ -190,6 +201,11 @@ export default async function (req: Request): Promise<Response> {
     if (prior) {
       await base44.asServiceRole.entities.WaitlistSignup.update(prior.id, entry);
       return Response.json({ ok: true, updated: true });
+    }
+
+    // Nothing to top up: a background save never creates an entry of its own.
+    if (partial) {
+      return Response.json({ ok: true, skipped: true });
     }
 
     await base44.asServiceRole.entities.WaitlistSignup.create(entry);

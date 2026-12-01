@@ -19,10 +19,19 @@ export default function WaitlistSurveyFlow({
   onSkip,
   sending,
   error,
+  initialIndex = 0,
+  onStepChange,
 }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(initialIndex);
   const step = SURVEY_STEPS[index];
   const isLast = index === SURVEY_STEPS.length - 1;
+
+  const goTo = (next) => {
+    setIndex(next);
+    // Moving on is the moment to keep the answer just given, even if the
+    // visitor closes the page straight after.
+    onStepChange?.();
+  };
 
   const advance = (event) => {
     event.preventDefault();
@@ -30,7 +39,7 @@ export default function WaitlistSurveyFlow({
       onSubmit(event);
       return;
     }
-    setIndex((current) => Math.min(current + 1, SURVEY_STEPS.length - 1));
+    goTo(Math.min(index + 1, SURVEY_STEPS.length - 1));
   };
 
   return (
@@ -92,7 +101,7 @@ export default function WaitlistSurveyFlow({
         <div className="flex items-center justify-between text-[13px]">
           <button
             type="button"
-            onClick={() => setIndex((current) => Math.max(current - 1, 0))}
+            onClick={() => goTo(Math.max(index - 1, 0))}
             disabled={index === 0}
             className="text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary disabled:invisible"
           >

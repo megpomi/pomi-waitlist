@@ -3,13 +3,16 @@ import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import WaitlistThanks from "@/components/waitlist/WaitlistThanks";
+import { recallWaitlistForm } from "@/lib/waitlistDraft";
 
 // Where someone lands the moment they join. Visiting it without a fresh signup
 // sends them back to the form.
 export default function WaitlistConfirmed() {
   const { state } = useLocation();
   const navigate = useNavigate();
-  const form = state?.form;
+  // Kept on the device, so a visitor who comes back later can still pick the
+  // questions up where they left them.
+  const form = state?.form || recallWaitlistForm();
 
   if (!form?.email) return <Navigate to="/waitlist" replace />;
 

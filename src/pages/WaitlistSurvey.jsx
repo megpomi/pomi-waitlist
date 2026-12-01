@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import PublicHeader from "@/components/PublicHeader";
@@ -6,6 +6,13 @@ import PublicFooter from "@/components/PublicFooter";
 import PublicBand from "@/components/public/PublicBand";
 import { Eyebrow } from "@/components/alm/Primitives";
 import WaitlistSurveyFlow from "@/components/waitlist/WaitlistSurveyFlow";
+import { firstUnansweredIndex } from "@/components/waitlist/surveySteps";
+import {
+  forgetSurveyAnswers,
+  recallSurveyAnswers,
+  recallWaitlistForm,
+  rememberSurveyAnswers,
+} from "@/lib/waitlistDraft";
 
 const EMPTY = {
   life_stage: "",
@@ -21,22 +28,81 @@ const EMPTY = {
   founder_note: "",
 };
 
-// The optional questions, on their own page after joining. The answers are
-// added to the waitlist entry saved in the previous step.
+// The optional questions, on their own page after joining. Every answer is
+// added to the waitlist entry as it is given, so leaving partway through keeps
+// it, and coming back starts at the first question left open.
 export default function WaitlistSurvey() {
   const { state } = useLocation();
   const navigate = useNavigate();
-  const form = state?.form;
+  const form = state?.form || recallWaitlistForm();
 
-  const [answers, setAnswers] = useState(EMPTY);
+  const [answers, setAnswers] = useState(() =>
+    form?.email ? { ...EMPTY, ...recallSurveyAnswers(form.email) } : EMPTY
+  );
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
+  const latest = useRef(answers);
+  const timer = useRef(null);
+
+  // Kept on the device at once and sent to the entry a moment later, so an
+  // answer survives closing the page in the middle of a question.
+  const save = useCallback(
+    (values) => {
+      rememberSurveyAnswers(form.email, values);
+      base44.functions
+        .invoke("submitWaitlistSignup", {
+          partial: true,
+          email: form.email,
+          first_name: form.first_name,
+          last_name: form.last_name,
+          city: form.city,
+          country: form.country,
+          news_opt_in: form.news_opt_in,
+          survey_opt_in: true,
+          ...values,
+        })
+        .catch(() => {
+          // A background save never interrupts the questions.
+        });
+    },
+    [form]
+  );
+
+  // Sends whatever is waiting to be saved right now.
+  const flush = useCallback(() => {
+    if (!timer.current) return;
+    clearTimeout(timer.current);
+    timer.current = null;
+    save(latest.current);
+  }, [save]);
+
+  useEffect(() => {
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      flush();
+    };
+  }, [flush]);
+
   if (!form?.email) return <Navigate to="/waitlist" replace />;
 
-  const change = (field, value) =>
-    setAnswers((prev) => ({ ...prev, [field]: value }));
+  const change = (field, value) => {
+    const next = { ...answers, [field]: value };
+    setAnswers(next);
+    latest.current = next;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      save(next);
+    }, 600);
+  };
+
+  const skip = () => {
+    flush();
+    navigate("/waitlist/confirmed", { state: { form } });
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -59,6 +125,7 @@ export default function WaitlistSurvey() {
         setError(response.data.error);
         return;
       }
+      forgetSurveyAnswers(form.email);
       setDone(true);
     } catch (e) {
       setError(
@@ -104,9 +171,9 @@ export default function WaitlistSurvey() {
                 form={answers}
                 onChange={change}
                 onSubmit={submit}
-                onSkip={() =>
-                  navigate("/waitlist/confirmed", { state: { form } })
-                }
+                onSkip={skip}
+                onStepChange={flush}
+                initialIndex={firstUnansweredIndex(answers)}
                 sending={sending}
                 error={error}
               />

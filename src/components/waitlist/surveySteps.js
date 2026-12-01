@@ -77,3 +77,14 @@ export const SURVEY_STEPS = [
     placeholder,
   })),
 ];
+
+// Where to pick up: the first question still unanswered.
+export function firstUnansweredIndex(answers = {}) {
+  const index = SURVEY_STEPS.findIndex(({ field }) => {
+    const value = answers[field];
+    if (Array.isArray(value)) return value.length === 0;
+    if (typeof value === "boolean") return false;
+    return !value;
+  });
+  return index === -1 ? 0 : index;
+}
