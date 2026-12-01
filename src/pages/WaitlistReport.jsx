@@ -127,10 +127,20 @@ export default function WaitlistReport() {
   return (
     <div className="min-h-screen bg-background px-5 py-10 sm:px-8 sm:py-14">
       <div className="mx-auto w-full max-w-4xl">
-        <Eyebrow className="text-primary">The waitlist</Eyebrow>
-        <h1 className="mt-3 font-heading text-[30px] leading-[1.08] tracking-tight sm:text-[38px]">
-          Everyone waiting for Pomi.
-        </h1>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <Eyebrow className="text-primary">The waitlist</Eyebrow>
+            <h1 className="mt-3 font-heading text-[30px] leading-[1.08] tracking-tight sm:text-[38px]">
+              Everyone waiting for Pomi.
+            </h1>
+          </div>
+          <Link
+            to="/waitlist-responses"
+            className="mt-1 text-[13px] text-primary underline decoration-1 underline-offset-4"
+          >
+            What the answers add up to
+          </Link>
+        </div>
         <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-muted-foreground">
           First and last names, emails, cities and countries, plus the answers
           of everyone who offered to help shape the final stages.
