@@ -12,7 +12,7 @@ export default function About() {
       <PublicHeader />
 
       <main className="flex-1">
-        <MissionContent banded />
+        <MissionContent banded tracksLast />
 
         <PublicBand tone="ink">
           <section className="border border-border bg-card p-6 text-center text-foreground sm:p-8">
