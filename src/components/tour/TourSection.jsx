@@ -11,7 +11,7 @@ export default function TourSection({
   children,
 }) {
   return (
-    <section className="grid items-center gap-6 sm:grid-cols-2 sm:gap-8">
+    <section className="grid items-center gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:gap-8">
       <div className={flip ? "sm:order-2" : ""}>
         <Eyebrow className="mb-2 text-primary">
           {number} · {title}

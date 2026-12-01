@@ -23,7 +23,7 @@ export default function Tour() {
       <PublicHeader />
 
       <main className="flex-1">
-        <PublicBand glow>
+        <PublicBand glow width="wide">
           <section>
             <Eyebrow className="mb-3 text-primary">The tour</Eyebrow>
             <h1 className="font-heading text-[30px] leading-[1.08] tracking-tight sm:text-[38px]">
@@ -40,7 +40,7 @@ export default function Tour() {
           </section>
         </PublicBand>
 
-        <PublicBand tone="tint">
+        <PublicBand tone="tint" width="wide">
           <TourSection
             number="01"
             title="Your hormone journey"
@@ -56,7 +56,7 @@ export default function Tour() {
           </TourSection>
         </PublicBand>
 
-        <PublicBand>
+        <PublicBand width="wide">
           <TourSection
             number="02"
             title="Donate to your causes"
@@ -73,7 +73,7 @@ export default function Tour() {
           </TourSection>
         </PublicBand>
 
-        <PublicBand tone="tint">
+        <PublicBand tone="tint" width="wide">
           <TourSection
             number="03"
             title="Today"
@@ -90,7 +90,7 @@ export default function Tour() {
           </TourSection>
         </PublicBand>
 
-        <PublicBand>
+        <PublicBand width="wide">
           <TourSection
             number="04"
             title="Calendar"
@@ -108,7 +108,7 @@ export default function Tour() {
           </TourSection>
         </PublicBand>
 
-        <PublicBand tone="tint">
+        <PublicBand tone="tint" width="wide">
           <TourSection
             number="05"
             title="In the News"
@@ -125,7 +125,7 @@ export default function Tour() {
           </TourSection>
         </PublicBand>
 
-        <PublicBand>
+        <PublicBand width="wide">
           <TourSection
             number="06"
             title="Your donations"
