@@ -35,6 +35,7 @@ import Contact from '@/pages/Contact';
 import Unsubscribe from '@/pages/Unsubscribe';
 import Waitlist from '@/pages/Waitlist';
 import WaitlistConfirmed from '@/pages/WaitlistConfirmed';
+import WaitlistConfirm from '@/pages/WaitlistConfirm';
 import WaitlistSurvey from '@/pages/WaitlistSurvey';
 import WaitlistReport from '@/pages/WaitlistReport';
 import WaitlistResponses from '@/pages/WaitlistResponses';
@@ -90,6 +91,7 @@ const AuthenticatedApp = () => {
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/waitlist" element={<Waitlist />} />
           <Route path="/waitlist/confirmed" element={<WaitlistConfirmed />} />
+          <Route path="/waitlist/confirm" element={<WaitlistConfirm />} />
           <Route path="/waitlist/survey" element={<WaitlistSurvey />} />
           <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
             <Route path="/calendar" element={<CycleCalendar />} />

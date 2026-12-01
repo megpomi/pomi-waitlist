@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { callerIdentity, withinLimit } from '../../shared/rateLimit.ts';
+import { greetingName } from '../../shared/waitlist.ts';
 
 // Public waitlist form: anyone can join without an account. Entries are stored
 // admin-only; only the shape is validated here and nothing else is trusted.
@@ -68,15 +69,14 @@ function clean(value, max) {
   return String(value ?? '').trim().slice(0, max);
 }
 
-// The only part of the welcome email that comes from the caller: their name,
-// reduced to letters so no wording, link or markup of theirs can ever be
-// carried into a mail sent from the app's own address.
-function greetingName(value) {
-  const letters = String(value ?? '')
-    .replace(/[^\p{L}\p{M}' -]/gu, '')
-    .trim()
-    .slice(0, 40);
-  return letters || 'there';
+// Two names count as the same when only their spacing or capitalisation differ.
+function sameName(a, b) {
+  const norm = (value) =>
+    String(value ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+  return Boolean(norm(a)) && norm(a) === norm(b);
 }
 
 function pickOne(value, allowed) {
@@ -208,25 +208,35 @@ export default async function (req: Request): Promise<Response> {
     const prior = Array.isArray(matches) ? matches[0] : matches?.items?.[0];
 
     // Someone who signs up twice keeps one entry: the newest answers are added
-    // to the ones they gave before.
+    // to the ones they gave before. Only a caller who already knows the name the
+    // entry was joined with can top it up, so a stranger who types someone
+    // else's address cannot rewrite their answers. Every reply looks the same,
+    // so the endpoint never reveals whether an address is on the list.
     if (prior) {
-      await base44.asServiceRole.entities.WaitlistSignup.update(prior.id, entry);
-      return Response.json({ ok: true, updated: true });
+      if (sameName(prior.first_name, first_name)) {
+        await base44.asServiceRole.entities.WaitlistSignup.update(prior.id, entry);
+      }
+      return Response.json({ ok: true });
     }
 
     // Nothing to top up: a background save never creates an entry of its own.
     if (partial) {
-      return Response.json({ ok: true, skipped: true });
+      return Response.json({ ok: true });
     }
 
-    await base44.asServiceRole.entities.WaitlistSignup.create(entry);
+    const confirmToken = crypto.randomUUID();
+    await base44.asServiceRole.entities.WaitlistSignup.create({
+      ...entry,
+      confirm_token: confirmToken,
+    });
 
-    // A thank you straight after joining. The greeting is stripped to letters
-    // only, so the mail never carries wording the caller wrote, and one inbox
-    // is mailed at most once a day however often it is submitted. A send that
-    // fails never undoes the signup itself.
+    // Nothing else is mailed yet: this first note only carries a one-click
+    // confirmation link, and the thank you follows once that link is used, so no
+    // mail ever reaches an inbox whose owner has not asked for it. The greeting
+    // is stripped to letters only, one inbox is asked at most once a day however
+    // often it is submitted, and a send that fails never undoes the signup.
     const mailing = await withinLimit(base44, {
-      kind: 'waitlist-welcome-email',
+      kind: 'waitlist-confirm-email',
       identity: email,
       limit: 1,
       windowMinutes: 1440,
@@ -235,12 +245,15 @@ export default async function (req: Request): Promise<Response> {
       try {
         await base44.asServiceRole.integrations.Core.SendEmail({
           to: email,
-          template_name: 'WaitlistWelcome',
-          variables: { first_name: greetingName(first_name) },
-          category: 'marketing',
+          template_name: 'WaitlistConfirm',
+          variables: {
+            first_name: greetingName(first_name),
+            confirm_url: `https://wearepomi.com/waitlist/confirm?token=${confirmToken}`,
+          },
+          category: 'transactional',
         });
       } catch (error) {
-        console.error('waitlist welcome email failed', error);
+        console.error('waitlist confirmation email failed', error);
       }
     }
 

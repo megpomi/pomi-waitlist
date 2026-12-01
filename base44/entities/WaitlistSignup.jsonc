@@ -162,6 +162,16 @@
       "title": "Note for the founder",
       "maxLength": 2000
     },
+    "confirm_token": {
+      "type": "string",
+      "title": "Confirmation code",
+      "description": "Single-use code mailed to the address; proves the address is the submitter's own."
+    },
+    "confirmed_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Email confirmed at"
+    },
     "source": {
       "type": "string",
       "title": "Source"
