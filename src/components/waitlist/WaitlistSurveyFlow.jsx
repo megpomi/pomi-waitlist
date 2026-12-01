@@ -49,16 +49,18 @@ export default function WaitlistSurveyFlow({
       {step.kind === "yesno" ? (
         <section>
           <h2 className={`font-heading ${TITLE}`}>{step.title}</h2>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-col gap-2">
             <AlmChip
               on={form[step.field] === true}
               onClick={() => onChange(step.field, true)}
+              className="flex min-h-[52px] w-full items-center px-3.5 py-2.5 text-left leading-snug"
             >
               Yes, I'd like to
             </AlmChip>
             <AlmChip
               on={form[step.field] === false}
               onClick={() => onChange(step.field, false)}
+              className="flex min-h-[52px] w-full items-center px-3.5 py-2.5 text-left leading-snug"
             >
               Not for now
             </AlmChip>

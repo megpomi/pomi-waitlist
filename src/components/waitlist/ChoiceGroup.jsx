@@ -35,12 +35,13 @@ export default function ChoiceGroup({
           {hint}
         </p>
       ) : null}
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-col gap-2">
         {options.map((option) => (
           <AlmChip
             key={option.value}
             on={isOn(option.value)}
             onClick={() => toggle(option.value)}
+            className="flex min-h-[52px] w-full items-center px-3.5 py-2.5 text-left leading-snug"
           >
             {option.label}
           </AlmChip>
