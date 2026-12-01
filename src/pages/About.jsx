@@ -15,16 +15,22 @@ export default function About() {
         <MissionContent banded tracksLast />
 
         <PublicBand tone="paper">
-          <p className="text-center text-[13.5px] leading-relaxed text-muted-foreground">
-            Want to see it first?{" "}
+          <div className="text-center">
+            <Eyebrow className="text-primary">The tour</Eyebrow>
+            <h2 className="mt-2 font-heading text-[24px] leading-tight sm:text-[27px]">
+              Want to see it first?
+            </h2>
+            <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
+              A short walk through the app: what you log, what you get back, and
+              where the donations go.
+            </p>
             <Link
               to="/tour"
-              className="font-heading text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+              className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-[3px] bg-primary px-6 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
             >
               Start the tour
             </Link>
-            .
-          </p>
+          </div>
         </PublicBand>
 
         <PublicBand tone="ink">
