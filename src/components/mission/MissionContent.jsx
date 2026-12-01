@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
 import MissionPillars from "@/components/mission/MissionPillars";
+import MissionCauses from "@/components/mission/MissionCauses";
 import PublicBand from "@/components/public/PublicBand";
 import { CHARITY_OPTIONS } from "@/lib/charities";
 
@@ -178,59 +179,64 @@ export default function MissionContent({ banded = false }) {
       {banded ? null : <Rule className="my-7" />}
 
       <Block banded={banded} tone="tint">
-        <section>
-          <Eyebrow className="mb-4">The causes we support</Eyebrow>
-          <p className="mb-5 text-[13.5px] leading-relaxed text-muted-foreground">
-            Each cause is delivered through more than one charitable organisation.
-            Here is what they do and links to find out more information.
-          </p>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            {CHARITY_OPTIONS.flatMap((cause) =>
-              cause.partners.map((partner) => {
-                const Icon = cause.icon;
-                return (
-                  <div
-                    key={`${cause.value}-${partner.name}`}
-                    className="flex flex-col border border-border bg-card p-5"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border bg-secondary text-primary">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="font-heading text-[16px] leading-snug">
-                          {partner.name}
-                        </h3>
-                        <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                          {cause.label}
-                        </p>
-                      </div>
-                    </div>
-                    <p className="mt-3 flex-1 text-[13px] leading-relaxed text-muted-foreground">
-                      {partner.blurb}
-                    </p>
-                    <a
-                      href={partner.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 font-heading text-[13.5px] text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
-                    >
-                      Visit website
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                );
-              })
-            )}
-          </div>
-
-          {banded ? (
-            <p className="mt-8 text-[11.5px] leading-relaxed text-muted-foreground">
-              {PARTNER_NOTE}
+        {banded ? (
+          <MissionCauses />
+        ) : (
+          <section>
+            <Eyebrow className="mb-4">The causes we support</Eyebrow>
+            <p className="mb-5 text-[13.5px] leading-relaxed text-muted-foreground">
+              Each cause is delivered through more than one charitable
+              organisation. Here is what they do and links to find out more
+              information.
             </p>
-          ) : null}
-        </section>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              {CHARITY_OPTIONS.flatMap((cause) =>
+                cause.partners.map((partner) => {
+                  const Icon = cause.icon;
+                  return (
+                    <div
+                      key={`${cause.value}-${partner.name}`}
+                      className="flex flex-col border border-border bg-card p-5"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border bg-secondary text-primary">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-heading text-[16px] leading-snug">
+                            {partner.name}
+                          </h3>
+                          <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                            {cause.label}
+                          </p>
+                        </div>
+                      </div>
+                      <p className="mt-3 flex-1 text-[13px] leading-relaxed text-muted-foreground">
+                        {partner.blurb}
+                      </p>
+                      <a
+                        href={partner.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1.5 font-heading text-[13.5px] text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+                      >
+                        Visit website
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </section>
+        )}
+
+        {banded ? (
+          <p className="mt-8 text-[11.5px] leading-relaxed text-muted-foreground">
+            {PARTNER_NOTE}
+          </p>
+        ) : null}
       </Block>
 
       {banded ? null : (
