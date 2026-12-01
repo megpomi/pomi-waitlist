@@ -29,8 +29,8 @@ export default function WaitlistSteps() {
       <ol className="mt-6 space-y-5">
         {STEPS.map((step, index) => (
           <li key={step.title} className="flex gap-4">
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary/40 font-heading text-[13px] italic text-primary">
-              {index + 1}
+            <span className="shrink-0 font-heading text-[20px] italic leading-none text-primary">
+              {index + 1}.
             </span>
             <div>
               <h3 className="font-heading text-[17px] leading-snug">
