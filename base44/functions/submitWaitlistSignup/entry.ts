@@ -99,15 +99,24 @@ export default async function (req: Request): Promise<Response> {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
 
-    const first_name = clean(body?.first_name, LIMITS.first_name);
-    const last_name = clean(body?.last_name, LIMITS.last_name);
     const email = clean(body?.email, LIMITS.email).toLowerCase();
     const city = clean(body?.city, LIMITS.city);
     const country = clean(body?.country, LIMITS.country);
+    // The form sends the name in two parts. A single name field is still read,
+    // so an older copy of the form can never fail to join.
+    const single = clean(body?.name, LIMITS.name);
+    const first_name =
+      clean(body?.first_name, LIMITS.first_name) || single.split(' ')[0] || '';
+    const last_name =
+      clean(body?.last_name, LIMITS.last_name) || single.split(' ').slice(1).join(' ');
     // The admin list shows one name and one place, so both are kept in step
     // with the separate fields.
     const name = clean([first_name, last_name].filter(Boolean).join(' '), LIMITS.name);
-    const location = clean([city, country].filter(Boolean).join(', '), LIMITS.location);
+    const location = clean(
+      [city, country].filter(Boolean).join(', ') ||
+        clean(body?.location, LIMITS.location),
+      LIMITS.location
+    );
     const feedback = clean(body?.feedback, LIMITS.feedback);
     const launch_wishes = clean(body?.launch_wishes, LIMITS.launch_wishes);
     const founder_note = clean(body?.founder_note, LIMITS.founder_note);

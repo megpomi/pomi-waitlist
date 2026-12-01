@@ -41,6 +41,19 @@ function Chips({ items }) {
 
 // One waitlist entry, with every answer the visitor gave.
 export default function WaitlistEntry({ entry }) {
+  const fullName =
+    [entry.first_name, entry.last_name].filter(Boolean).join(" ") || entry.name;
+  // Entries from before the form was split still carry one name and one place.
+  const facts = [
+    entry.first_name && ["First name", entry.first_name],
+    entry.last_name && ["Last name", entry.last_name],
+    ["Email", entry.email],
+    entry.city && ["City", entry.city],
+    entry.country && ["Country", entry.country],
+    !entry.city && !entry.country && entry.location && ["Location", entry.location],
+    ["Joined", formatDate(entry.created_date)],
+  ].filter(Boolean);
+
   const causes = (entry.causes || []).map((value) => CAUSE_LABELS[value] || value);
   const priorities = (entry.priorities || []).map((value) =>
     optionLabel(PRIORITIES, value)
@@ -72,18 +85,18 @@ export default function WaitlistEntry({ entry }) {
 
   return (
     <article className="border border-border bg-card p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <h2 className="font-heading text-[18px] leading-snug">{entry.name}</h2>
-          <p className="text-[13px] text-muted-foreground">
-            {entry.email}
-            {entry.location ? ` · ${entry.location}` : ""}
-          </p>
-        </div>
-        <span className="text-[12px] text-muted-foreground">
-          {formatDate(entry.created_date)}
-        </span>
-      </div>
+      <h2 className="font-heading text-[18px] leading-snug">
+        {fullName || entry.email}
+      </h2>
+
+      <dl className="mt-3 grid gap-x-6 gap-y-1.5 text-[13px] sm:grid-cols-2">
+        {facts.map(([label, value]) => (
+          <div key={label} className="flex gap-2">
+            <dt className="w-24 shrink-0 text-muted-foreground">{label}</dt>
+            <dd className="min-w-0 break-words text-foreground">{value}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {entry.news_opt_in ? (

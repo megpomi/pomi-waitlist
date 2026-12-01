@@ -33,6 +33,10 @@ export default function Waitlist() {
     setSending(true);
     try {
       const response = await base44.functions.invoke("submitWaitlistSignup", {
+        // The joined name and place are sent as well, so the entry still reads
+        // the same wherever the full name is shown.
+        name: [form.first_name, form.last_name].filter(Boolean).join(" "),
+        location: [form.city, form.country].filter(Boolean).join(", "),
         first_name: form.first_name,
         last_name: form.last_name,
         email: form.email,

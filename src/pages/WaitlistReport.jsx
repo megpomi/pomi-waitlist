@@ -132,8 +132,8 @@ export default function WaitlistReport() {
           Everyone waiting for Pomi.
         </h1>
         <p className="mt-3 max-w-lg text-[14px] leading-relaxed text-muted-foreground">
-          Names, emails and locations, plus the answers of everyone who offered
-          to help shape the final stages.
+          First and last names, emails, cities and countries, plus the answers
+          of everyone who offered to help shape the final stages.
         </p>
 
         <Rule className="my-7" />
