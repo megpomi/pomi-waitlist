@@ -8,6 +8,7 @@ import WaitlistIntro from "@/components/waitlist/WaitlistIntro";
 import WaitlistDetails from "@/components/waitlist/WaitlistDetails";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
+import WaitlistShare from "@/components/waitlist/WaitlistShare";
 
 const EMPTY = {
   first_name: "",
@@ -94,6 +95,10 @@ export default function Waitlist() {
               error={error}
             />
           </div>
+        </PublicBand>
+
+        <PublicBand>
+          <WaitlistShare />
         </PublicBand>
       </main>
 
