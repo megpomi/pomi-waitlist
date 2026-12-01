@@ -10,9 +10,11 @@ import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
 
 const EMPTY = {
-  name: "",
+  first_name: "",
+  last_name: "",
   email: "",
-  location: "",
+  city: "",
+  country: "",
   news_opt_in: true,
 };
 
@@ -31,9 +33,11 @@ export default function Waitlist() {
     setSending(true);
     try {
       const response = await base44.functions.invoke("submitWaitlistSignup", {
-        name: form.name,
+        first_name: form.first_name,
+        last_name: form.last_name,
         email: form.email,
-        location: form.location,
+        city: form.city,
+        country: form.country,
         news_opt_in: form.news_opt_in,
         survey_opt_in: false,
       });

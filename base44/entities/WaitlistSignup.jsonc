@@ -17,6 +17,26 @@
       "title": "Location",
       "maxLength": 120
     },
+    "first_name": {
+      "type": "string",
+      "title": "First name",
+      "maxLength": 60
+    },
+    "last_name": {
+      "type": "string",
+      "title": "Last name",
+      "maxLength": 60
+    },
+    "city": {
+      "type": "string",
+      "title": "City",
+      "maxLength": 80
+    },
+    "country": {
+      "type": "string",
+      "title": "Country",
+      "maxLength": 80
+    },
     "news_opt_in": {
       "type": "boolean",
       "default": true,

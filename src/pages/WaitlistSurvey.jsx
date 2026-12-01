@@ -44,9 +44,11 @@ export default function WaitlistSurvey() {
     setSending(true);
     try {
       const response = await base44.functions.invoke("submitWaitlistSignup", {
-        name: form.name,
+        first_name: form.first_name,
+        last_name: form.last_name,
         email: form.email,
-        location: form.location,
+        city: form.city,
+        country: form.country,
         news_opt_in: form.news_opt_in,
         survey_opt_in: true,
         ...answers,
