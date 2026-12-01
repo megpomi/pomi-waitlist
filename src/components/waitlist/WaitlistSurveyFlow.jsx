@@ -100,23 +100,23 @@ export default function WaitlistSurveyFlow({
           {isLast ? "Send my answers" : "Next question"}
         </AlmButton>
 
-        <div className="flex items-center justify-between text-[13px]">
-          <button
+        <div className="space-y-3">
+          <AlmButton
             type="button"
+            variant="outline"
             onClick={() => goTo(Math.max(index - 1, 0))}
-            disabled={index === 0}
-            className="text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary disabled:invisible"
+            className={index === 0 ? "invisible" : ""}
           >
             Back
-          </button>
-          <button
+          </AlmButton>
+          <AlmButton
             type="button"
+            variant="outline"
             onClick={onSkip}
             disabled={sending}
-            className="text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary disabled:opacity-50"
           >
             Skip the questions
-          </button>
+          </AlmButton>
         </div>
       </div>
     </form>

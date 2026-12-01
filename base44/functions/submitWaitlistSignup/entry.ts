@@ -209,6 +209,20 @@ export default async function (req: Request): Promise<Response> {
     }
 
     await base44.asServiceRole.entities.WaitlistSignup.create(entry);
+
+    // A thank you straight after joining. A send that fails never undoes the
+    // signup itself.
+    try {
+      await base44.asServiceRole.integrations.Core.SendEmail({
+        to: email,
+        template_name: 'WaitlistWelcome',
+        variables: { first_name },
+        category: 'marketing',
+      });
+    } catch (error) {
+      console.error('waitlist welcome email failed', error);
+    }
+
     return Response.json({ ok: true });
   } catch (error) {
     console.error('submitWaitlistSignup failed', error);
