@@ -1,7 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Pomegranate from "@/components/alm/Pomegranate";
-import { Eyebrow, Rule } from "@/components/alm/Primitives";
+import PublicBand from "@/components/public/PublicBand";
+import { Eyebrow } from "@/components/alm/Primitives";
 import WaitlistNext from "@/components/waitlist/WaitlistNext";
 import WaitlistShare from "@/components/waitlist/WaitlistShare";
 
@@ -13,53 +14,55 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: "easeInOut" }}
     >
-      <div className="flex items-start justify-between gap-6">
-        <div>
-          <Eyebrow className="text-primary">The waitlist</Eyebrow>
-          <h1 className="mt-3 font-heading text-[34px] leading-[1.05] tracking-tight sm:text-[44px]">
-            You're in.
-          </h1>
+      <PublicBand glow>
+        <div className="flex items-start justify-between gap-6">
+          <div>
+            <Eyebrow className="text-primary">The waitlist</Eyebrow>
+            <h1 className="mt-3 font-heading text-[34px] leading-[1.05] tracking-tight sm:text-[44px]">
+              You're in.
+            </h1>
+          </div>
+          <Pomegranate size={72} className="hidden sm:block" />
         </div>
-        <Pomegranate size={72} className="hidden sm:block" />
-      </div>
 
-      <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-        Congratulations! You've joined the Pomi waitlist, so you'll be among the
-        first to hear when the app is ready. Thanks for wanting a kinder way to
-        understand your health.
-      </p>
-
-      {email ? (
-        <p className="mt-3 text-[13px] text-muted-foreground">
-          We've saved your spot against{" "}
-          <span className="text-foreground">{email}</span>. Keep an eye on that
-          inbox.
+        <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+          Congratulations! You've joined the Pomi waitlist, so you'll be among the
+          first to hear when the app is ready. Thanks for wanting a kinder way to
+          understand your health.
         </p>
-      ) : null}
 
-      <Rule className="my-8" />
+        {email ? (
+          <p className="mt-3 text-[13px] text-muted-foreground">
+            We've saved your spot against{" "}
+            <span className="text-foreground">{email}</span>. Keep an eye on that
+            inbox.
+          </p>
+        ) : null}
+      </PublicBand>
 
-      <div className="max-w-md">
-        <h2 className="font-heading text-[19px] leading-snug sm:text-[21px]">
-          Would you like to help in the development of Pomi by answering a few
-          questions?
-        </h2>
-        <button
-          type="button"
-          onClick={onAnswerQuestions}
-          className="mt-3 font-heading text-[15px] text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
-        >
-          Answer the questions
-        </button>
-      </div>
+      <PublicBand tone="tint">
+        <div className="max-w-md">
+          <h2 className="font-heading text-[19px] leading-snug sm:text-[21px]">
+            Would you like to help in the development of Pomi by answering a few
+            questions?
+          </h2>
+          <button
+            type="button"
+            onClick={onAnswerQuestions}
+            className="mt-3 font-heading text-[15px] text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+          >
+            Answer the questions
+          </button>
+        </div>
+      </PublicBand>
 
-      <Rule className="my-8" />
+      <PublicBand>
+        <WaitlistNext />
+      </PublicBand>
 
-      <WaitlistNext />
-
-      <Rule className="my-8" />
-
-      <WaitlistShare />
+      <PublicBand tone="tint">
+        <WaitlistShare />
+      </PublicBand>
     </motion.div>
   );
 }

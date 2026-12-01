@@ -3,16 +3,19 @@ import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
-import { Rule } from "@/components/alm/Primitives";
+import PublicBand from "@/components/public/PublicBand";
 import WaitlistIntro from "@/components/waitlist/WaitlistIntro";
 import WaitlistDetails from "@/components/waitlist/WaitlistDetails";
 import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
+import WaitlistShare from "@/components/waitlist/WaitlistShare";
 
 const EMPTY = {
-  name: "",
+  first_name: "",
+  last_name: "",
   email: "",
-  location: "",
+  city: "",
+  country: "",
   news_opt_in: true,
 };
 
@@ -31,9 +34,15 @@ export default function Waitlist() {
     setSending(true);
     try {
       const response = await base44.functions.invoke("submitWaitlistSignup", {
-        name: form.name,
+        // The joined name and place are sent as well, so the entry still reads
+        // the same wherever the full name is shown.
+        name: [form.first_name, form.last_name].filter(Boolean).join(" "),
+        location: [form.city, form.country].filter(Boolean).join(", "),
+        first_name: form.first_name,
+        last_name: form.last_name,
         email: form.email,
-        location: form.location,
+        city: form.city,
+        country: form.country,
         news_opt_in: form.news_opt_in,
         survey_opt_in: false,
       });
@@ -56,20 +65,20 @@ export default function Waitlist() {
     <div className="flex min-h-screen flex-col bg-background">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
-        <WaitlistIntro />
+      <main className="flex-1">
+        <PublicBand glow>
+          <WaitlistIntro />
+        </PublicBand>
 
-        <Rule className="my-8" />
+        <PublicBand tone="tint">
+          <WaitlistGives />
+        </PublicBand>
 
-        <WaitlistGives />
+        <PublicBand>
+          <WaitlistSteps />
+        </PublicBand>
 
-        <Rule className="my-10" />
-
-        <WaitlistSteps />
-
-        <Rule className="my-10" />
-
-        <section id="join" className="scroll-mt-8">
+        <PublicBand tone="tint" id="join" className="scroll-mt-8">
           <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
             Join the waitlist
           </h2>
@@ -86,7 +95,11 @@ export default function Waitlist() {
               error={error}
             />
           </div>
-        </section>
+        </PublicBand>
+
+        <PublicBand>
+          <WaitlistShare />
+        </PublicBand>
       </main>
 
       <PublicFooter />

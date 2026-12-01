@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import PublicBand from "@/components/public/PublicBand";
 import MissionContent from "@/components/mission/MissionContent";
 import { Eyebrow } from "@/components/alm/Primitives";
 
@@ -10,18 +11,11 @@ export default function About() {
     <div className="flex min-h-screen flex-col bg-background">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-3xl flex-1 py-8 sm:py-12">
-        <div className="px-5 sm:px-8">
-          <MissionContent />
-        </div>
+      <main className="flex-1">
+        <MissionContent banded />
 
-        <p className="mt-8 px-5 text-center text-xs text-slate-400 sm:px-8">
-          Pomi is an independent app. Your data is used to provide the app and to
-          calculate donations, and nothing else.
-        </p>
-
-        <div className="mt-8 px-5 sm:px-8">
-          <section className="border border-border bg-card p-6 text-center sm:p-8">
+        <PublicBand tone="ink">
+          <section className="border border-border bg-card p-6 text-center text-foreground sm:p-8">
             <Eyebrow className="text-primary">If you're ready</Eyebrow>
             <h2 className="mt-2 font-heading text-[24px] leading-tight sm:text-[27px]">
               If you're ready then start with Pomi.
@@ -47,7 +41,12 @@ export default function About() {
               .
             </p>
           </section>
-        </div>
+
+          <p className="mt-10 text-center text-xs text-primary-foreground/70">
+            Pomi is an independent app. Your data is used to provide the app and to
+            calculate donations, and nothing else.
+          </p>
+        </PublicBand>
       </main>
 
       <PublicFooter />
