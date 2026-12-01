@@ -4,6 +4,7 @@ import { AlmChip } from "@/components/alm/Primitives";
 // One question: a row of chips, single answer or several.
 export default function ChoiceGroup({
   title,
+  titleClassName = "text-[17px]",
   hint,
   options,
   value,
@@ -28,7 +29,7 @@ export default function ChoiceGroup({
 
   return (
     <section>
-      <h3 className="font-heading text-[17px] leading-snug">{title}</h3>
+      <h3 className={`font-heading leading-snug ${titleClassName}`}>{title}</h3>
       {hint ? (
         <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
           {hint}

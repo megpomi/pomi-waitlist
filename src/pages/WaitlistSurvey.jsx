@@ -5,7 +5,7 @@ import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import PublicBand from "@/components/public/PublicBand";
 import { Eyebrow } from "@/components/alm/Primitives";
-import WaitlistQuestions from "@/components/waitlist/WaitlistQuestions";
+import WaitlistSurveyFlow from "@/components/waitlist/WaitlistSurveyFlow";
 
 const EMPTY = {
   life_stage: "",
@@ -95,24 +95,21 @@ export default function WaitlistSurvey() {
         ) : (
           <>
             <PublicBand>
-              <WaitlistQuestions
+              <p className="mb-8 text-[14px] leading-relaxed text-muted-foreground">
+                A few questions, all optional, only used to shape Pomi before
+                launch.
+              </p>
+
+              <WaitlistSurveyFlow
                 form={answers}
                 onChange={change}
                 onSubmit={submit}
-                onSkip={() => navigate("/waitlist/confirmed", { state: { form } })}
+                onSkip={() =>
+                  navigate("/waitlist/confirmed", { state: { form } })
+                }
                 sending={sending}
                 error={error}
               />
-
-              <button
-                type="button"
-                onClick={() =>
-                  navigate("/waitlist/confirmed", { state: { form } })
-                }
-                className="mt-8 text-[13px] text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
-              >
-                Back to your confirmation
-              </button>
             </PublicBand>
           </>
         )}
