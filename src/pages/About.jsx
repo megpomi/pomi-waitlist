@@ -14,6 +14,19 @@ export default function About() {
       <main className="flex-1">
         <MissionContent banded tracksLast />
 
+        <PublicBand tone="paper">
+          <p className="text-center text-[13.5px] leading-relaxed text-muted-foreground">
+            Want to see it first?{" "}
+            <Link
+              to="/tour"
+              className="font-heading text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+            >
+              Start the tour
+            </Link>
+            .
+          </p>
+        </PublicBand>
+
         <PublicBand tone="ink">
           <section className="border border-border bg-card p-6 text-center text-foreground sm:p-8">
             <Eyebrow className="text-primary">If you're ready</Eyebrow>
@@ -30,16 +43,6 @@ export default function About() {
             >
               Start with Pomi
             </Link>
-            <p className="mt-4 text-[12px] text-muted-foreground">
-              Want to see it first?{" "}
-              <Link
-                to="/tour"
-                className="font-heading text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
-              >
-                Start the tour
-              </Link>
-              .
-            </p>
           </section>
 
           <p className="mt-10 text-center text-xs text-primary-foreground/70">
