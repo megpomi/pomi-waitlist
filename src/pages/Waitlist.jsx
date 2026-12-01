@@ -61,7 +61,7 @@ export default function Waitlist() {
           <WaitlistIntro />
         </PublicBand>
 
-        <PublicBand tone="tint">
+        <PublicBand tone="tint" width="wide">
           <WaitlistGives />
         </PublicBand>
 
