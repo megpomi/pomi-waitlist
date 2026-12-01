@@ -49,7 +49,7 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
           <button
             type="button"
             onClick={onAnswerQuestions}
-            className="mt-3 font-heading text-[15px] text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+            className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-primary px-10 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
           >
             Answer the questions
           </button>
