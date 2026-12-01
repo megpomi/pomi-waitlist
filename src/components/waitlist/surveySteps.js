@@ -3,7 +3,6 @@ import {
   EXCITED_FEATURES,
   HARDEST_NOW,
   HELP_WITH,
-  LIFE_STAGES,
   OPEN_QUESTIONS,
   PRIORITIES,
   TRACKING_NOW,
@@ -15,10 +14,10 @@ const MANY = "Choose as many as you like.";
 
 export const SURVEY_STEPS = [
   {
-    field: "life_stage",
+    field: "currently_tracking",
     kind: "single",
-    title: "Where are you in your health journey?",
-    options: LIFE_STAGES,
+    title: "How do you track your cycle today?",
+    options: TRACKING_NOW,
   },
   {
     field: "help_with",
@@ -38,12 +37,6 @@ export const SURVEY_STEPS = [
     title: "Which features of the product are you most excited to use?",
     hint: MANY,
     options: EXCITED_FEATURES,
-  },
-  {
-    field: "currently_tracking",
-    kind: "single",
-    title: "How do you track your cycle today?",
-    options: TRACKING_NOW,
   },
   {
     field: "priorities",
