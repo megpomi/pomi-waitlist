@@ -3,6 +3,7 @@ import React from "react";
 const STEPS = [
   {
     title: "Enter details to hear about Pomi when we launch.",
+    body: "We'll use this only to let you know when Pomi is ready. We take your privacy seriously.",
   },
   {
     title: "Help the final stages of Pomi's development.",
