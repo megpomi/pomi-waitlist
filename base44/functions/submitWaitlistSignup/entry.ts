@@ -68,6 +68,17 @@ function clean(value, max) {
   return String(value ?? '').trim().slice(0, max);
 }
 
+// The only part of the welcome email that comes from the caller: their name,
+// reduced to letters so no wording, link or markup of theirs can ever be
+// carried into a mail sent from the app's own address.
+function greetingName(value) {
+  const letters = String(value ?? '')
+    .replace(/[^\p{L}\p{M}' -]/gu, '')
+    .trim()
+    .slice(0, 40);
+  return letters || 'there';
+}
+
 function pickOne(value, allowed) {
   const text = String(value ?? '').trim();
   return allowed.includes(text) ? text : '';
@@ -210,17 +221,27 @@ export default async function (req: Request): Promise<Response> {
 
     await base44.asServiceRole.entities.WaitlistSignup.create(entry);
 
-    // A thank you straight after joining. A send that fails never undoes the
-    // signup itself.
-    try {
-      await base44.asServiceRole.integrations.Core.SendEmail({
-        to: email,
-        template_name: 'WaitlistWelcome',
-        variables: { first_name },
-        category: 'marketing',
-      });
-    } catch (error) {
-      console.error('waitlist welcome email failed', error);
+    // A thank you straight after joining. The greeting is stripped to letters
+    // only, so the mail never carries wording the caller wrote, and one inbox
+    // is mailed at most once a day however often it is submitted. A send that
+    // fails never undoes the signup itself.
+    const mailing = await withinLimit(base44, {
+      kind: 'waitlist-welcome-email',
+      identity: email,
+      limit: 1,
+      windowMinutes: 1440,
+    });
+    if (mailing.allowed) {
+      try {
+        await base44.asServiceRole.integrations.Core.SendEmail({
+          to: email,
+          template_name: 'WaitlistWelcome',
+          variables: { first_name: greetingName(first_name) },
+          category: 'marketing',
+        });
+      } catch (error) {
+        console.error('waitlist welcome email failed', error);
+      }
     }
 
     return Response.json({ ok: true });
