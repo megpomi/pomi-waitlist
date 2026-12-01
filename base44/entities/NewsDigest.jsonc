@@ -52,10 +52,12 @@
     "cache_key"
   ],
   "rls": {
-    "read": {
-      "created_by_id": "{{user.id}}"
-    },
     "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
       "created_by_id": "{{user.id}}"
     },
     "update": {
