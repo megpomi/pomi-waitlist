@@ -36,12 +36,10 @@ export default function IntroStep() {
             <motion.div layout transition={{ duration: 0.6, ease: "easeInOut" }}>
               {/* Sized in viewport units only: a percentage here would resolve
                   against a shrink-to-fit parent and collapse the mark. */}
-              <div className="rounded-2xl bg-card p-3 shadow-sm ring-1 ring-foreground/5">
-                <Pomegranate
-                  className="hero-mark"
-                  size={revealed ? "min(24vh, 210px)" : "min(32vh, 280px)"}
-                />
-              </div>
+              <Pomegranate
+                className="hero-mark"
+                size={revealed ? "min(26vh, 230px)" : "min(34vh, 300px)"}
+              />
             </motion.div>
           </motion.div>
 
