@@ -25,6 +25,17 @@ export default function WaitlistIntro() {
           personalised insights that help you make informed choices, and fund
           the areas important to you.
         </p>
+        <button
+          type="button"
+          onClick={() =>
+            document
+              .getElementById("join")
+              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }
+          className="mt-6 inline-flex h-12 items-center justify-center rounded-[3px] bg-primary px-6 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
+        >
+          Join the waitlist
+        </button>
       </div>
       <Pomegranate
         size="clamp(120px, 20vw, 210px)"
