@@ -3,16 +3,16 @@ import { Eyebrow } from "@/components/alm/Primitives";
 
 const STEPS = [
   {
-    title: "We'll email you first",
-    body: "When the app opens, your invite lands in your inbox before we tell anyone else.",
-  },
-  {
     title: "No launch date just yet",
     body: "We're still building. As soon as a date is set, you'll be the first to know.",
   },
   {
     title: "Look out for Pomi news",
-    body: "Between now and launch, we'll share how the app is shaping up and the causes it supports.",
+    body: "Follow us on Instagram @wearepomi to follow the development and launch journey.",
+  },
+  {
+    title: "We'll email you first",
+    body: "When the app opens, your invite lands in your inbox before we tell anyone else.",
   },
 ];
 
