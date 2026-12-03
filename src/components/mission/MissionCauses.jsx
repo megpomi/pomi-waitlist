@@ -9,7 +9,7 @@ export default function MissionCauses() {
   return (
     <section>
       <Eyebrow className="mb-4">The causes we support</Eyebrow>
-      <p className="mb-5 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
+      <p className="mb-6 max-w-md text-[14.5px] leading-relaxed text-muted-foreground">
         Seven causes, each delivered through partner organisations. Here is what
         each one covers, and who does the work on the ground.
       </p>
@@ -20,10 +20,10 @@ export default function MissionCauses() {
           return (
             <div
               key={cause.value}
-              className="flex flex-col border border-border bg-card p-5"
+              className="flex flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-soft"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border bg-secondary text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
                   <Icon className="h-4 w-4" />
                 </span>
                 <h3 className="font-heading text-[16px] leading-snug">

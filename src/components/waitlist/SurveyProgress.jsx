@@ -15,14 +15,14 @@ export default function SurveyProgress({ step, total }) {
         </p>
       </div>
       <div
-        className="mt-2.5 h-[3px] w-full overflow-hidden bg-foreground/10"
+        className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary"
         role="progressbar"
         aria-valuenow={step}
         aria-valuemin={1}
         aria-valuemax={total}
       >
         <div
-          className="h-full bg-primary transition-[width] duration-300 ease-out"
+          className="h-full rounded-full bg-primary transition-[width] duration-300 ease-out"
           style={{ width: `${percent}%` }}
         />
       </div>

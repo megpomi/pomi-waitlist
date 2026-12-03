@@ -18,14 +18,20 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
         <div className="flex items-start justify-between gap-6">
           <div>
             <Eyebrow className="text-primary">The waitlist</Eyebrow>
-            <h1 className="mt-3 font-heading text-[34px] leading-[1.05] tracking-tight sm:text-[44px]">
+            <h1 className="mt-4 font-heading text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[48px]">
               You're in.
             </h1>
           </div>
-          <Pomegranate size={72} className="hidden sm:block" />
+          <span className="relative hidden shrink-0 place-items-center rounded-full bg-pomegranate-50 p-3 ring-1 ring-pomegranate-100 sm:grid">
+            <span
+              aria-hidden="true"
+              className="mark-halo pointer-events-none absolute -inset-6 rounded-full blur-2xl"
+            />
+            <Pomegranate className="relative" size={64} />
+          </span>
         </div>
 
-        <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-lg text-[15.5px] leading-relaxed text-muted-foreground">
           Congratulations! You've joined the Pomi waitlist, so you'll be among the
           first to hear when the app is ready. Thanks for wanting a kinder way to
           understand your health.
@@ -42,14 +48,14 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
 
       <PublicBand tone="tint">
         <div className="max-w-md">
-          <h2 className="font-heading text-[19px] leading-snug sm:text-[21px]">
+          <h2 className="font-heading text-[22px] leading-snug tracking-[-0.01em] sm:text-[26px]">
             Would you like to help in the development of Pomi by answering a few
             questions?
           </h2>
           <button
             type="button"
             onClick={onAnswerQuestions}
-            className="mt-4 inline-flex h-12 items-center justify-center rounded-full bg-primary px-10 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
+            className="mt-5 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700"
           >
             Answer the questions
           </button>

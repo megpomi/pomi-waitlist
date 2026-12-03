@@ -53,7 +53,7 @@ export default function ConceptionFields({
           value={bbt}
           onChange={(event) => onBbtChange(event.target.value)}
           placeholder="36.60"
-          className="h-11 max-w-[150px] rounded-[3px] font-heading text-[16px]"
+          className="h-11 max-w-[150px] rounded-xl font-body text-[15px]"
         />
         <p className="text-[12px] leading-relaxed text-muted-foreground">
           Take it first thing, before getting up. A sustained rise suggests

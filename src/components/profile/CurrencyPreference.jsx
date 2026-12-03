@@ -41,7 +41,7 @@ export default function CurrencyPreference({ value, onChange }) {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="flex h-12 w-full items-center justify-between gap-2 rounded-[3px] border border-border bg-background px-3 text-left text-[15px]"
+              className="flex h-12 w-full items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 text-left text-[15px]"
             >
               <span className={current ? "text-foreground" : "text-muted-foreground"}>
                 {current
@@ -69,7 +69,7 @@ export default function CurrencyPreference({ value, onChange }) {
                         key={c.code}
                         type="button"
                         onClick={() => choose(c.code)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-[3px] px-4 py-3 text-left text-[15px] transition-colors ${
+                        className={`flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left text-[15px] transition-colors ${
                           selected
                             ? "bg-accent text-accent-foreground"
                             : "text-foreground hover:bg-secondary"

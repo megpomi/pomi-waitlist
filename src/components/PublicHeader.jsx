@@ -1,42 +1,32 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Pomegranate from "@/components/alm/Pomegranate";
+import PomiLogo from "@/components/alm/PomiLogo";
 import ThemeToggle from "@/components/ThemeToggle";
 
 // Header for the public pages: the mark and wordmark, the plain links a visitor
-// needs and the light/dark switch. The secondary links step aside on small
+// needs and the light/dark switch. It stays pinned with a soft blur, so the
+// pages feel continuous as they scroll. The secondary links step aside on small
 // screens so the row never crowds, but the switch stays put.
+const LINK =
+  "rounded-full px-3 py-2 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground";
+
 export default function PublicHeader() {
   return (
     <header
-      className="border-b border-border"
+      className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl"
       // Clears the phone's status bar and notch.
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3.5 sm:px-6 sm:py-4">
-        <Link to="/" className="flex items-center gap-2">
-          <Pomegranate size={24} />
-          <span className="font-heading text-[23px] italic leading-none text-primary">
-            Pomi
-          </span>
-        </Link>
-        <nav className="flex items-center gap-3 text-[13px] sm:gap-6">
-          <Link
-            to="/about"
-            className="hidden text-muted-foreground transition-colors hover:text-primary sm:block"
-          >
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <PomiLogo />
+        <nav className="flex items-center gap-1 text-[13px] sm:gap-1.5">
+          <Link to="/about" className={`hidden sm:block ${LINK}`}>
             Our mission
           </Link>
-          <Link
-            to="/tour"
-            className="hidden text-muted-foreground transition-colors hover:text-primary sm:block"
-          >
+          <Link to="/tour" className={`hidden sm:block ${LINK}`}>
             The tour
           </Link>
-          <Link
-            to="/contact"
-            className="hidden text-muted-foreground transition-colors hover:text-primary sm:block"
-          >
+          <Link to="/contact" className={`hidden sm:block ${LINK}`}>
             Contact us
           </Link>
           <ThemeToggle />

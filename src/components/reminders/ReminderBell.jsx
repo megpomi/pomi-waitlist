@@ -19,7 +19,7 @@ export default function ReminderBell({ reminders, onDismiss, onLogPeriod }) {
           aria-label="Reminders"
           // The drawn box stays 32px; the invisible after-padding lifts the touch
           // target to 44px, the size a thumb can reliably hit.
-          className="relative h-8 w-8 shrink-0 rounded-[3px] border border-foreground/20 text-foreground after:absolute after:-inset-[6px] after:content-[''] hover:border-primary/50 hover:bg-transparent hover:text-primary"
+          className="relative h-8 w-8 shrink-0 rounded-xl border border-foreground/20 text-foreground after:absolute after:-inset-[6px] after:content-[''] hover:border-primary/50 hover:bg-transparent hover:text-primary"
         >
           <Bell className="h-4 w-4" strokeWidth={1.6} />
           {count > 0 && (
@@ -32,7 +32,7 @@ export default function ReminderBell({ reminders, onDismiss, onLogPeriod }) {
 
       <PopoverContent
         align="end"
-        className="w-80 rounded-[3px] border-border p-4"
+        className="w-80 rounded-xl border-border p-4"
       >
         <div className="mb-3 flex items-baseline justify-between">
           <p className="font-heading text-[17px]">Reminders</p>

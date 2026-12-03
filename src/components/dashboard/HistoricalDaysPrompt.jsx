@@ -23,13 +23,13 @@ export default function HistoricalDaysPrompt() {
           <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
             <Link
               to="/log-period"
-              className="inline-flex h-11 items-center justify-center rounded-[3px] bg-primary px-5 font-heading text-[15px] text-primary-foreground transition-colors hover:bg-pomegranate-700"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 font-body text-[14.5px] font-medium text-primary-foreground transition-colors hover:bg-pomegranate-700"
             >
               Log period
             </Link>
             <Link
               to="/log-period?import=1"
-              className="inline-flex h-11 items-center justify-center rounded-[3px] border border-foreground/25 px-5 font-heading text-[15px] transition-colors hover:bg-secondary"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-border bg-card px-5 font-body text-[14.5px] font-medium transition-colors hover:bg-secondary"
             >
               Import screenshots
             </Link>

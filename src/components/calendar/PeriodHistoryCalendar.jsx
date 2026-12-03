@@ -218,7 +218,7 @@ export default function PeriodHistoryCalendar({
           <Button
             onClick={handleSave}
             disabled={(!days.length && !removals.length) || saving}
-            className="rounded-[3px] bg-primary px-6 font-heading text-[15px] hover:bg-pomegranate-700"
+            className="rounded-xl bg-primary px-6 font-body text-[15px] font-medium hover:bg-pomegranate-700"
           >
             {saving ? "Saving…" : removals.length ? "Save changes" : "Save days"}
           </Button>

@@ -4,8 +4,8 @@ import React from "react";
 // inside its frame. The label names the screen, not a live session.
 export default function TourFrame({ label, children }) {
   return (
-    <figure className="border border-border bg-card">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
+    <figure className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-lift">
+      <div className="flex items-center justify-between gap-3 border-b border-border/70 bg-secondary/40 px-4 py-2.5">
         <span className="eyebrow text-muted-foreground">{label}</span>
         <span aria-hidden="true" className="flex gap-1">
           <span className="h-1.5 w-1.5 rounded-full bg-border" />

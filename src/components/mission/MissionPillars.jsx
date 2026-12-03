@@ -24,14 +24,17 @@ export default function MissionPillars({ className = "" }) {
   return (
     <div className={`grid gap-4 sm:grid-cols-3 ${className}`}>
       {PILLARS.map((pillar) => (
-        <div key={pillar.title} className="border border-border bg-card p-5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-border bg-secondary text-primary">
-            <pillar.icon className="h-4 w-4" />
+        <div
+          key={pillar.title}
+          className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary">
+            <pillar.icon className="h-[18px] w-[18px]" />
           </span>
-          <h2 className="mt-3 font-heading text-[16px] leading-snug text-foreground">
+          <h2 className="mt-3.5 font-heading text-[17px] leading-snug text-foreground">
             {pillar.title}
           </h2>
-          <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
             {pillar.body}
           </p>
         </div>

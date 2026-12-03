@@ -110,7 +110,7 @@ export default function AccountStep({ onBack, onContinue }) {
               <Button
                 onClick={handleVerify}
                 disabled={loading || otpCode.length < 6}
-                className="w-full rounded-[3px] bg-primary py-6 font-heading text-[16px] hover:bg-pomegranate-700"
+                className="w-full rounded-xl bg-primary py-6 font-body text-[15px] font-medium hover:bg-pomegranate-700"
               >
                 {loading ? "Verifying…" : "Verify and continue"}
               </Button>
@@ -182,7 +182,7 @@ export default function AccountStep({ onBack, onContinue }) {
                 <Button
                   type="submit"
                   disabled={loading || !ready}
-                  className="w-full rounded-[3px] bg-primary py-6 font-heading text-[16px] hover:bg-pomegranate-700"
+                  className="w-full rounded-xl bg-primary py-6 font-body text-[15px] font-medium hover:bg-pomegranate-700"
                 >
                   {loading ? "Creating your account…" : "Create account"}
                 </Button>

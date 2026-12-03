@@ -154,7 +154,7 @@ export default function WaitlistSurvey() {
             </p>
             <Link
               to="/"
-              className="mt-8 flex h-12 w-full items-center justify-center rounded-[3px] bg-primary px-8 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700 sm:inline-flex sm:w-auto"
+              className="mt-8 flex h-12 w-full items-center justify-center rounded-xl bg-primary px-8 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700 sm:inline-flex sm:w-auto"
             >
               Back to the start
             </Link>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,87 +6,87 @@
 
 @layer base {
   :root {
-    /* Almanac — warm editorial: parchment paper, crimson ink, hairline rules */
-    --background: 38 58% 96%;
-    --foreground: 17 47% 12%;
+    /* Pomi — warm minimal: soft cream paper, berry ink, generous rounding */
+    --background: 36 43% 97%;
+    --foreground: 20 15% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 17 47% 12%;
-    --popover: 38 58% 97%;
-    --popover-foreground: 17 47% 12%;
-    --primary: 348 53% 32%;
-    --primary-foreground: 38 58% 96%;
-    --secondary: 38 44% 92%;
-    --secondary-foreground: 17 40% 18%;
-    --muted: 38 44% 92%;
-    --muted-foreground: 18 14% 38%;
-    --accent: 351 39% 93%;
-    --accent-foreground: 348 53% 32%;
-    --destructive: 10 48% 42%;
-    --destructive-foreground: 38 58% 96%;
-    --border: 39 36% 83%;
-    --input: 39 36% 83%;
-    --ring: 348 53% 32%;
-    --terra: 10 43% 52%;
-    --symptom: 10 43% 52%;
-    --journal: 285 32% 19%;
-    --journal-foreground: 38 58% 96%;
-    --chart-1: 348 53% 32%;
-    --chart-2: 10 43% 52%;
-    --chart-3: 39 30% 55%;
-    --chart-4: 18 20% 45%;
-    --chart-5: 17 47% 12%;
-    --radius: 0.1875rem;
+    --card-foreground: 20 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 12%;
+    --primary: 352 50% 37%;
+    --primary-foreground: 36 45% 98%;
+    --secondary: 34 32% 94%;
+    --secondary-foreground: 20 15% 18%;
+    --muted: 34 30% 93%;
+    --muted-foreground: 20 9% 44%;
+    --accent: 351 42% 95%;
+    --accent-foreground: 352 52% 32%;
+    --destructive: 0 60% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 32 24% 89%;
+    --input: 32 22% 86%;
+    --ring: 352 50% 37%;
+    --terra: 12 48% 54%;
+    --symptom: 12 48% 54%;
+    --journal: 288 26% 24%;
+    --journal-foreground: 36 45% 98%;
+    --chart-1: 352 50% 37%;
+    --chart-2: 12 48% 54%;
+    --chart-3: 34 35% 60%;
+    --chart-4: 20 15% 45%;
+    --chart-5: 20 15% 12%;
+    --radius: 0.75rem;
     --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
-    --font-body: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
     --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sidebar-background: 38 50% 95%;
-    --sidebar-foreground: 17 40% 18%;
-    --sidebar-primary: 348 53% 32%;
-    --sidebar-primary-foreground: 38 58% 96%;
-    --sidebar-accent: 351 39% 93%;
-    --sidebar-accent-foreground: 348 53% 32%;
-    --sidebar-border: 39 36% 83%;
-    --sidebar-ring: 348 53% 32%;
+    --sidebar-background: 36 40% 96%;
+    --sidebar-foreground: 20 15% 18%;
+    --sidebar-primary: 352 50% 37%;
+    --sidebar-primary-foreground: 36 45% 98%;
+    --sidebar-accent: 351 42% 95%;
+    --sidebar-accent-foreground: 352 52% 32%;
+    --sidebar-border: 32 24% 89%;
+    --sidebar-ring: 352 50% 37%;
   }
 
   .dark {
-    --background: 20 16% 9%;
-    --foreground: 38 40% 92%;
-    --card: 20 14% 12%;
-    --card-foreground: 38 40% 92%;
-    --popover: 20 14% 12%;
-    --popover-foreground: 38 40% 92%;
-    --primary: 348 45% 66%;
-    --primary-foreground: 20 16% 10%;
-    --secondary: 20 12% 18%;
-    --secondary-foreground: 38 40% 92%;
-    --muted: 20 12% 18%;
-    --muted-foreground: 33 12% 64%;
-    --accent: 20 14% 21%;
-    --accent-foreground: 38 35% 90%;
-    --destructive: 10 45% 45%;
-    --destructive-foreground: 38 40% 92%;
-    --border: 22 12% 23%;
-    --input: 22 12% 23%;
-    --ring: 348 45% 66%;
-    --terra: 12 45% 60%;
-    --symptom: 12 45% 60%;
-    --journal: 285 26% 26%;
-    --journal-foreground: 38 40% 92%;
-    --chart-1: 348 42% 58%;
-    --chart-2: 12 45% 60%;
-    --chart-3: 39 25% 60%;
-    --chart-4: 30 15% 55%;
-    --chart-5: 38 35% 88%;
-    --sidebar-background: 20 15% 11%;
-    --sidebar-foreground: 38 40% 92%;
-    --sidebar-primary: 348 42% 58%;
-    --sidebar-primary-foreground: 20 16% 10%;
-    --sidebar-accent: 20 12% 18%;
-    --sidebar-accent-foreground: 38 35% 90%;
-    --sidebar-border: 22 12% 23%;
-    --sidebar-ring: 348 42% 58%;
+    --background: 22 14% 8%;
+    --foreground: 34 28% 94%;
+    --card: 22 12% 11%;
+    --card-foreground: 34 28% 94%;
+    --popover: 22 12% 11%;
+    --popover-foreground: 34 28% 94%;
+    --primary: 352 55% 70%;
+    --primary-foreground: 22 16% 9%;
+    --secondary: 22 10% 17%;
+    --secondary-foreground: 34 28% 94%;
+    --muted: 22 10% 17%;
+    --muted-foreground: 32 12% 66%;
+    --accent: 22 12% 20%;
+    --accent-foreground: 34 26% 92%;
+    --destructive: 0 50% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 24 10% 23%;
+    --input: 24 10% 25%;
+    --ring: 352 55% 70%;
+    --terra: 12 45% 62%;
+    --symptom: 12 45% 62%;
+    --journal: 288 22% 30%;
+    --journal-foreground: 34 28% 94%;
+    --chart-1: 352 45% 62%;
+    --chart-2: 12 45% 62%;
+    --chart-3: 34 28% 62%;
+    --chart-4: 30 14% 56%;
+    --chart-5: 34 26% 88%;
+    --sidebar-background: 22 13% 10%;
+    --sidebar-foreground: 34 28% 94%;
+    --sidebar-primary: 352 45% 62%;
+    --sidebar-primary-foreground: 22 16% 9%;
+    --sidebar-accent: 22 10% 17%;
+    --sidebar-accent-foreground: 34 26% 92%;
+    --sidebar-border: 24 10% 23%;
+    --sidebar-ring: 352 45% 62%;
   }
 }
 
@@ -129,11 +129,25 @@
     font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   }
 
-  /* The small uppercase label that opens every Almanac block. */
+  /* The small uppercase label that opens each block. */
   .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.24em;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+  }
+
+  /* A soft radial wash behind the opening of a page, the way the landing page
+     fades from cream to warm light. */
+  .hero-wash {
+    background-image:
+      radial-gradient(110% 80% at 50% -10%, hsl(var(--primary) / 0.09), transparent 62%),
+      radial-gradient(70% 55% at 88% 100%, hsl(var(--terra) / 0.07), transparent 72%);
+  }
+
+  /* The soft halo that lifts the mark off the page. */
+  .mark-halo {
+    background-image: radial-gradient(circle, hsl(var(--primary) / 0.16), transparent 68%);
   }
 
   /* A faint laid-paper texture, barely there. */
@@ -249,6 +263,12 @@
 
 .dark .fill-pomegranate-400 {
   fill: hsl(348 42% 74%);
+}
+
+/* The soft tile behind the mark keeps its shape on ink, so its hairline ring
+   steps back to the border tone. */
+.dark .ring-pomegranate-100 {
+  --tw-ring-color: hsl(350 20% 26%);
 }
 
 /* The account pages still use the cool grey text scale, which all but vanishes

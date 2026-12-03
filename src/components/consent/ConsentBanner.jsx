@@ -44,14 +44,14 @@ export default function ConsentBanner() {
           <button
             type="button"
             onClick={() => choose(true)}
-            className="h-11 flex-1 rounded-[3px] bg-primary font-heading text-[14.5px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
+            className="h-11 flex-1 rounded-xl bg-primary font-body text-[14.5px] font-medium text-primary-foreground transition-colors hover:bg-pomegranate-700"
           >
             Accept all
           </button>
           <button
             type="button"
             onClick={() => choose(false)}
-            className="h-11 flex-1 rounded-[3px] border border-foreground/25 bg-transparent font-heading text-[14.5px] tracking-wide text-foreground transition-colors hover:bg-secondary"
+            className="h-11 flex-1 rounded-xl border border-border bg-card font-body text-[14.5px] font-medium text-foreground transition-colors hover:bg-secondary"
           >
             Decline
           </button>

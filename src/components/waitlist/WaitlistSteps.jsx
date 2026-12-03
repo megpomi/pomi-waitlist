@@ -19,26 +19,26 @@ const STEPS = [
 export default function WaitlistSteps() {
   return (
     <section>
-      <h2 className="font-heading text-[26px] leading-tight sm:text-[30px]">
+      <h2 className="font-heading text-[28px] leading-tight tracking-[-0.015em] sm:text-[34px]">
         Coming soon, and worth the wait.
       </h2>
-      <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">
+      <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
         The launch date isn't set yet, so joining now puts you first in line to
         hear when Pomi is ready.
       </p>
 
-      <ol className="mt-6 space-y-5">
+      <ol className="mt-8 space-y-6">
         {STEPS.map((step, index) => (
           <li key={step.title} className="flex gap-4">
-            <span className="shrink-0 font-heading text-[20px] italic leading-none text-primary">
-              {index + 1}.
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-body text-[13px] font-semibold text-primary">
+              {index + 1}
             </span>
             <div>
-              <h3 className="font-heading text-[17px] leading-snug">
+              <h3 className="font-heading text-[18px] leading-snug">
                 {step.title}
               </h3>
               {step.body ? (
-                <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
                   {step.body}
                 </p>
               ) : null}

@@ -120,7 +120,7 @@ export default function DataExport() {
           </div>
         ) : sent ? (
           <div className="px-6 py-10">
-            <span className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-border bg-secondary text-primary">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-secondary text-primary">
               <Check className="h-5 w-5" />
             </span>
             <h2 className="mt-4 font-heading text-[21px] leading-snug">
@@ -174,7 +174,7 @@ export default function DataExport() {
                 maxLength={1000}
                 rows={5}
                 placeholder="Optional — add dates, entries or details that help us find what you need."
-                className="rounded-[3px] text-[14px]"
+                className="rounded-xl text-[14px]"
               />
               <p className="mt-2 text-[12px] text-muted-foreground">
                 {details.length}/1000

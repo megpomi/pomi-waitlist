@@ -8,6 +8,7 @@ import {
   removeFocus,
 } from "@/lib/tracking";
 import { AlmButton } from "@/components/alm/Primitives";
+import PomiLogo from "@/components/alm/PomiLogo";
 import ChoiceCard from "@/components/onboarding/ChoiceCard";
 import IntroStep from "@/components/onboarding/IntroStep";
 import WaitlistStep from "@/components/onboarding/WaitlistStep";
@@ -68,17 +69,20 @@ export default function OnboardingQuestionnaire({
   return (
     <div className="min-h-screen bg-background px-6 py-10">
       <div className="mx-auto w-full max-w-xl">
-        <div className="flex items-baseline justify-between">
-          <span className="font-heading text-[24px] italic leading-none text-primary">
-            Pomi
-          </span>
-          <span className="eyebrow text-muted-foreground">
-            No. {["I", "II", "III"][step - 1] || "I"} of III
+        <div className="flex items-center justify-between">
+          <PomiLogo size="sm" />
+          <span className="text-[12.5px] font-medium text-muted-foreground">
+            Step {step} of 3
           </span>
         </div>
-        <div className="mt-3 h-[4px] border-y border-foreground" />
-        <div className="mb-8 mt-8">
-          <h1 className="font-heading text-[32px] leading-tight tracking-tight">
+        <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+          <div
+            className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
+            style={{ width: `${(step / 3) * 100}%` }}
+          />
+        </div>
+        <div className="mb-8 mt-10">
+          <h1 className="font-heading text-[34px] leading-[1.08] tracking-[-0.02em] sm:text-[40px]">
             {isFirst
               ? "What would you like to track?"
               : "Which causes matter to you?"}
@@ -118,7 +122,7 @@ export default function OnboardingQuestionnaire({
           <button
             type="button"
             onClick={() => setStep(isFirst ? 0 : step - 1)}
-            className="h-12 rounded-[3px] border border-foreground/25 px-6 font-heading text-[15px] transition-colors hover:bg-secondary"
+            className="h-12 rounded-xl border border-border bg-card px-6 font-body text-[15px] font-medium shadow-soft transition-colors hover:bg-secondary"
           >
             Back
           </button>
