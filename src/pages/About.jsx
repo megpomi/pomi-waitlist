@@ -44,9 +44,9 @@ export default function About() {
       <main className="flex-1">
         <MissionContent
           banded
-          beforeCauses={
+          closing={
             <>
-              <TourInvite />
+              <TourInvite tone="tint" />
               <ReadyToStart />
             </>
           }
