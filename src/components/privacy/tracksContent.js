@@ -22,5 +22,12 @@ export const TRACKS_SECTIONS = [
   },
 ];
 
+// The anchor each section is linked to from the page's contents list.
+export const trackSlug = (title) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export const TRACKS_NOTE =
   "Pomi is not a medical device and does not provide medical advice. Predictions are estimates based on what you log, and they should never replace a conversation with a healthcare professional.";
