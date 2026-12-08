@@ -1,5 +1,5 @@
 // Entry point. Kept deliberately free of side effects beyond mounting the app.
-// Module graph revision: 2026-12-01a (busts a stale preview module cache).
+// Module graph revision: 2026-12-08a (busts a stale preview module cache).
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
