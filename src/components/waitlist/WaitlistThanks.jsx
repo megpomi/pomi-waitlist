@@ -5,6 +5,7 @@ import PublicBand from "@/components/public/PublicBand";
 import { Eyebrow } from "@/components/alm/Primitives";
 import WaitlistNext from "@/components/waitlist/WaitlistNext";
 import WaitlistShare from "@/components/waitlist/WaitlistShare";
+import TourInvite from "@/components/public/TourInvite";
 
 // Shown the moment they join: they are in, and there is an optional next step.
 export default function WaitlistThanks({ email, onAnswerQuestions }) {
@@ -22,12 +23,12 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
               You're in.
             </h1>
           </div>
-          <span className="relative hidden shrink-0 place-items-center rounded-full bg-pomegranate-50 p-3 ring-1 ring-pomegranate-100 sm:grid">
+          <span className="relative hidden shrink-0 place-items-center rounded-full bg-pomegranate-50 p-5 ring-1 ring-pomegranate-100 sm:grid">
             <span
               aria-hidden="true"
-              className="mark-halo pointer-events-none absolute -inset-6 rounded-full blur-2xl"
+              className="mark-halo pointer-events-none absolute -inset-10 rounded-full blur-2xl"
             />
-            <Pomegranate className="relative" size={64} />
+            <Pomegranate className="relative" size={92} />
           </span>
         </div>
 
@@ -61,6 +62,8 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
           </button>
         </div>
       </PublicBand>
+
+      <TourInvite className="border-t border-border" />
 
       <PublicBand>
         <WaitlistNext />
