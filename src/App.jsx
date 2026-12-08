@@ -40,6 +40,7 @@ import WaitlistConfirm from '@/pages/WaitlistConfirm';
 import WaitlistSurvey from '@/pages/WaitlistSurvey';
 import WaitlistReport from '@/pages/WaitlistReport';
 import WaitlistResponses from '@/pages/WaitlistResponses';
+import ContactMessages from '@/pages/ContactMessages';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -110,6 +111,7 @@ const AuthenticatedApp = () => {
             <Route path="/news" element={<InTheNews />} />
             <Route path="/waitlist-report" element={<WaitlistReport />} />
             <Route path="/waitlist-responses" element={<WaitlistResponses />} />
+            <Route path="/messages" element={<ContactMessages />} />
           </Route>
           <Route path="*" element={<PageNotFound />} />
         </Routes>

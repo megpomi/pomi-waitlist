@@ -1,0 +1,61 @@
+<mjml>
+  <mj-head>
+    <mj-title>New message from {{name}}</mj-title>
+    <mj-preview>{{name}} sent a message through the contact form</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#2d1810" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#8e2f3c" color="#fcfaf8" border-radius="3px" font-weight="700" inner-padding="14px 28px" align="left" />
+      <mj-class name="h" font-family="'Playfair Display', Georgia, serif" font-weight="700" />
+      <mj-class name="label" font-size="11px" letter-spacing="1.6px" color="#6e5b53" text-transform="uppercase" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#fbf6ef" width="600px">
+    <mj-section background-color="#8e2f3c" padding="28px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6afc241cb31d2d0419b1358b/eb5f7aa1f_logo.png" width="42px" align="left" alt="Pomi" padding="0" />
+        <mj-text mj-class="h" color="#fcfaf8" font-size="20px" padding="14px 0 0">Pomi</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="40px 36px 4px">
+      <mj-column>
+        <mj-text mj-class="h" font-size="30px" line-height="1.15">New message from {{name}}</mj-text>
+        <mj-text color="#6e5b53" font-size="15px" padding="10px 0 0">Sent through the contact form on wearepomi.com on {{received_at}}.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="24px 36px 0">
+      <mj-column>
+        <mj-text mj-class="label" padding="0 0 4px">From</mj-text>
+        <mj-text padding="0 0 18px">{{name}} &lt;{{email}}&gt;</mj-text>
+        <mj-text mj-class="label" padding="0 0 8px">Their message</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="0 36px">
+      <mj-column background-color="#fbf6ef" border-radius="3px" padding="20px 24px">
+        <mj-text padding="0" font-size="15px" line-height="1.7">{{message}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="24px 36px 4px">
+      <mj-column>
+        <mj-button href="mailto:{{email}}" align="left">Reply to {{name}}</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="4px 36px 36px">
+      <mj-column>
+        <mj-text color="#6e5b53" font-size="13px" line-height="1.6" padding="0">Replying opens a draft straight to {{email}}. Every message is also kept in the contact messages dashboard.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#fbf6ef" padding="22px 36px">
+      <mj-column>
+        <mj-text color="#6e5b53" font-size="12px" align="center" padding="0">Pomi, wearepomi.com. You are receiving this because someone used the contact form.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

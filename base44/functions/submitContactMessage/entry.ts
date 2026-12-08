@@ -1,10 +1,51 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { waitUntil } from 'base44:runtime';
 import { callerIdentity, withinLimit } from '../../shared/rateLimit.ts';
 
 // Public contact form: anyone (including visitors without an account) can send a
 // message. Messages are stored admin-only; only the shape is validated here.
 const LIMITS = { name: 80, email: 160, message: 2000 };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Where the team is told a message has arrived.
+const TEAM_INBOX = 'meg.pomi@gmail.com';
+
+// What people type is shown inside the email, so it is escaped rather than
+// trusted as markup.
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const notifyTeam = async (
+  base44: any,
+  message: { name: string; email: string; message: string }
+) => {
+  const receivedAt = new Date().toLocaleString('en-GB', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Europe/Madrid',
+  });
+
+  const result = await base44.asServiceRole.integrations.Core.SendEmail({
+    to: TEAM_INBOX,
+    template_name: 'ContactMessage',
+    category: 'transactional',
+    variables: {
+      name: escapeHtml(message.name),
+      email: escapeHtml(message.email),
+      message: escapeHtml(message.message).replace(/\n/g, '<br />'),
+      received_at: `${receivedAt} (Madrid)`,
+    },
+  });
+
+  if (result && result.success === false) {
+    console.error('contact notification not delivered', result.reason, result.message);
+  }
+};
 
 export default async function (req: Request): Promise<Response> {
   try {
@@ -77,6 +118,14 @@ export default async function (req: Request): Promise<Response> {
       email,
       message,
     });
+
+    // The message is already saved, so a failed email never loses it or fails
+    // the form: it is logged and the message waits in the dashboard.
+    waitUntil(
+      notifyTeam(base44, { name, email, message }).catch((error: unknown) => {
+        console.error('contact notification email failed', error);
+      })
+    );
 
     return Response.json({ ok: true });
   } catch (error) {
