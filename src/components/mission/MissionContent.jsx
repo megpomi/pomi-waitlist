@@ -3,14 +3,14 @@ import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, Rule } from "@/components/alm/Primitives";
 import MissionPillars from "@/components/mission/MissionPillars";
 import MissionCauses from "@/components/mission/MissionCauses";
-import MissionTracks from "@/components/mission/MissionTracks";
 import PublicBand from "@/components/public/PublicBand";
 import { CHARITY_OPTIONS } from "@/lib/charities";
 
 // The mission text, shared by the signed-in Mission page and the public
 // "Our mission" page, so both always say the same thing. On the public page
 // each block becomes its own full-bleed band, so the page reads as a run of
-// sections rather than one long column.
+// sections rather than one long column. What Pomi tracks has its own page
+// (Privacy), so it is not repeated here.
 
 const STEPS = [
   {
@@ -39,11 +39,7 @@ function Block({ banded, tone = "paper", glow = false, children }) {
   );
 }
 
-export default function MissionContent({
-  banded = false,
-  tracksLast = false,
-  beforeCauses = null,
-}) {
+export default function MissionContent({ banded = false, beforeCauses = null }) {
   return (
     <>
       <Block banded={banded} glow>
@@ -70,42 +66,9 @@ export default function MissionContent({
 
       {banded ? null : <Rule className="my-6" />}
 
-      {tracksLast ? null : (
-        <Block banded={banded} tone="tint">
-          <MissionTracks />
-        </Block>
-      )}
-
-      {banded ? null : <Rule className="my-6" />}
-
-      <Block banded={banded} tone="tint">
-        <section>
-          <Eyebrow className="mb-4">How we donate</Eyebrow>
-          <ol className="space-y-6">
-            {STEPS.map((step, index) => (
-              <li key={step.title} className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-body text-[13px] font-semibold text-primary">
-                  {index + 1}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-heading text-[18px] leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
-                    {step.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </Block>
-
-      {banded ? null : <Rule className="my-7" />}
-
       {beforeCauses}
 
-      <Block banded={banded} tone={tracksLast ? "paper" : "tint"}>
+      <Block banded={banded} tone="tint">
         {banded ? (
           <MissionCauses />
         ) : (
@@ -175,14 +138,28 @@ export default function MissionContent({
         </>
       )}
 
-      {tracksLast ? (
-        <>
-          {banded ? null : <Rule className="my-7" />}
-          <Block banded={banded} tone="tint">
-            <MissionTracks />
-          </Block>
-        </>
-      ) : null}
+      <Block banded={banded}>
+        <section>
+          <Eyebrow className="mb-4">How we donate</Eyebrow>
+          <ol className="space-y-6">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-body text-[13px] font-semibold text-primary">
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-heading text-[18px] leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
+                    {step.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </Block>
     </>
   );
 }
