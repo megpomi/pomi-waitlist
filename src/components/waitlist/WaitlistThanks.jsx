@@ -16,7 +16,7 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
       transition={{ duration: 0.45, ease: "easeInOut" }}
     >
       <PublicBand glow>
-        <div className="flex items-center gap-5">
+        <div className="flex items-start justify-between gap-10">
           <div>
             <Eyebrow className="text-primary">The waitlist</Eyebrow>
             <h1 className="mt-4 font-heading text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[48px]">
@@ -26,9 +26,9 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
           <span className="relative hidden shrink-0 place-items-center rounded-full bg-pomegranate-50 p-5 ring-1 ring-pomegranate-100 sm:grid">
             <span
               aria-hidden="true"
-              className="mark-halo pointer-events-none absolute -inset-10 rounded-full blur-2xl"
+              className="mark-halo pointer-events-none absolute -inset-8 rounded-full blur-2xl"
             />
-            <Pomegranate className="relative" size={92} />
+            <Pomegranate className="relative" size="clamp(120px, 18vw, 180px)" />
           </span>
         </div>
 
