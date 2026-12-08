@@ -44,7 +44,6 @@ export default function About() {
       <main className="flex-1">
         <MissionContent
           banded
-          tracksLast
           beforeCauses={
             <>
               <TourInvite />

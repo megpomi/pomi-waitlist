@@ -22,6 +22,7 @@ import LogPeriod from '@/pages/LogPeriod';
 import CauseDetail from '@/pages/CauseDetail';
 import Profile from '@/pages/Profile';
 import Privacy from '@/pages/Privacy';
+import PrivacyNotice from '@/pages/PrivacyNotice';
 import DataExport from '@/pages/DataExport';
 import ThankYou from '@/pages/ThankYou';
 import Mission from '@/pages/Mission';
@@ -88,6 +89,7 @@ const AuthenticatedApp = () => {
           <Route path="/about" element={<About />} />
           <Route path="/tour" element={<Tour />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<PrivacyNotice />} />
           <Route path="/unsubscribe" element={<Unsubscribe />} />
           <Route path="/waitlist" element={<Waitlist />} />
           <Route path="/waitlist/confirmed" element={<WaitlistConfirmed />} />
@@ -99,7 +101,7 @@ const AuthenticatedApp = () => {
             <Route path="/log-today" element={<LogToday />} />
             <Route path="/causes/:causeValue" element={<CauseDetail />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/data-privacy" element={<Privacy />} />
             <Route path="/request-data" element={<DataExport />} />
             <Route path="/delete-account" element={<DeleteAccount />} />
             <Route path="/upgrade" element={<Upgrade />} />

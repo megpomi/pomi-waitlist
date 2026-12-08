@@ -184,7 +184,7 @@ export default function Profile() {
               <span className="text-muted-foreground">→</span>
             </Link>
             <Link
-              to="/privacy"
+              to="/data-privacy"
               className="mb-3 flex items-center justify-between border-b border-border pb-3 text-[13px] text-foreground transition-colors hover:text-primary"
             >
               <span className="font-heading">How we protect your data</span>

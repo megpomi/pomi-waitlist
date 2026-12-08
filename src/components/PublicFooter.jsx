@@ -19,6 +19,9 @@ export default function PublicFooter() {
           <Link to="/tour" className={LINK}>
             The tour
           </Link>
+          <Link to="/privacy" className={LINK}>
+            Privacy
+          </Link>
           <Link to="/contact" className={LINK}>
             Contact us
           </Link>

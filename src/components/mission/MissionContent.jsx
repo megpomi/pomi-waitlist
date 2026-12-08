@@ -78,7 +78,7 @@ export default function MissionContent({
 
       {banded ? null : <Rule className="my-6" />}
 
-      <Block banded={banded} tone={tracksLast ? "tint" : "paper"}>
+      <Block banded={banded} tone="tint">
         <section>
           <Eyebrow className="mb-4">How we donate</Eyebrow>
           <ol className="space-y-6">
