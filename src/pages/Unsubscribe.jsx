@@ -53,10 +53,12 @@ export default function Unsubscribe() {
   return (
     <div className="min-h-screen bg-background paper-grain">
       <div className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-6 py-16">
-        <div className="border border-border bg-card px-7 py-9 sm:px-9 sm:py-11">
-          <div className="flex items-center gap-2">
-            <Pomegranate size={24} />
-            <span className="font-heading text-[22px] italic leading-none text-primary">
+        <div className="rounded-2xl border border-border/80 bg-card px-7 py-9 shadow-soft sm:px-9 sm:py-11">
+          <div className="flex items-center gap-2.5">
+            <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[10px] bg-pomegranate-50 ring-1 ring-pomegranate-100">
+              <Pomegranate size={19} />
+            </span>
+            <span className="font-heading text-[21px] leading-none tracking-[-0.01em] text-foreground">
               Pomi
             </span>
           </div>

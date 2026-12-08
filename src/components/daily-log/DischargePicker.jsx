@@ -23,7 +23,7 @@ export default function DischargePicker({ value, onChange, disabled }) {
               type="button"
               disabled={disabled}
               onClick={() => toggle(type)}
-              className={`rounded-[3px] border px-3 py-1.5 text-[13px] capitalize transition-colors ${
+              className={`rounded-full border px-3 py-1.5 text-[13px] capitalize transition-colors ${
                 disabled
                   ? "cursor-not-allowed border-border text-muted-foreground/60"
                   : active

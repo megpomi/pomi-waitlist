@@ -9,7 +9,7 @@ import {
 import { Label } from "@/components/ui/label";
 
 const BUBBLE =
-  "rounded-[3px] border px-3 py-1.5 text-[13px] capitalize transition-colors";
+  "rounded-full border px-3 py-1.5 text-[13px] capitalize transition-colors";
 
 // The day's symptoms: the standard bubbles, the user's own symptoms saved for
 // good, and a bubble at the end that turns into an input for a new one.
@@ -95,7 +95,7 @@ export default function SymptomPicker({ value, onChange, conception = false }) {
   };
 
   const editor = (placeholder) => (
-    <span className="inline-flex items-center gap-1 rounded-[3px] border border-primary bg-secondary px-2.5 py-1">
+    <span className="inline-flex items-center gap-1 rounded-full border border-primary bg-secondary px-2.5 py-1">
       <input
         autoFocus
         value={draft}
@@ -188,7 +188,7 @@ export default function SymptomPicker({ value, onChange, conception = false }) {
           <button
             type="button"
             onClick={() => startEdit("new")}
-            className="inline-flex items-center gap-1 rounded-[3px] border border-dashed border-primary/40 px-3 py-1.5 text-[13px] text-primary transition hover:border-primary hover:bg-secondary"
+            className="inline-flex items-center gap-1 rounded-full border border-dashed border-primary/40 px-3 py-1.5 text-[13px] text-primary transition hover:border-primary hover:bg-secondary"
           >
             <Plus className="h-3 w-3" />
             Add Custom Symptom

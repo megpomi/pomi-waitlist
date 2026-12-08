@@ -34,11 +34,11 @@ export default function WaitlistShare() {
     <section className="text-center">
       <Eyebrow className="text-primary">Pass it on</Eyebrow>
 
-      <h2 className="mt-3 font-heading text-[24px] leading-tight sm:text-[28px]">
+      <h2 className="mt-4 font-heading text-[26px] leading-tight tracking-[-0.015em] sm:text-[32px]">
         Know someone who'd love this too?
       </h2>
 
-      <p className="mx-auto mt-3 max-w-sm text-[14px] leading-relaxed text-muted-foreground">
+      <p className="mx-auto mt-3 max-w-sm text-[14.5px] leading-relaxed text-muted-foreground">
         Share the waitlist with a friend who cares about their wellbeing. Early
         spots are easy to pass along.
       </p>
@@ -46,7 +46,7 @@ export default function WaitlistShare() {
       <button
         type="button"
         onClick={share}
-        className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-primary px-10 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
+        className="mt-6 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700"
       >
         {copied ? "Invite copied" : "Share the waitlist"}
       </button>

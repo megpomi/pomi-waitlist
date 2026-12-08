@@ -142,7 +142,7 @@ export default function LifestylePicker({ value, onChange }) {
       )}
 
       {editing === "new" ? (
-        <span className="inline-flex items-center gap-1 rounded-[3px] border border-primary bg-secondary px-3 py-1.5">
+        <span className="inline-flex items-center gap-1 rounded-full border border-primary bg-secondary px-3 py-1.5">
           <input
             autoFocus
             value={draft}
@@ -178,7 +178,7 @@ export default function LifestylePicker({ value, onChange }) {
         <button
           type="button"
           onClick={() => startEdit("new")}
-          className="inline-flex items-center gap-1 rounded-[3px] border border-dashed border-primary/40 px-3 py-1.5 text-[13px] text-primary transition hover:border-primary hover:bg-secondary"
+          className="inline-flex items-center gap-1 rounded-full border border-dashed border-primary/40 px-3 py-1.5 text-[13px] text-primary transition hover:border-primary hover:bg-secondary"
         >
           <Plus className="h-3 w-3" />
           Add Custom Lifestyle Tracker

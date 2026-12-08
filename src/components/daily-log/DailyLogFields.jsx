@@ -67,7 +67,7 @@ export function MoodPicker({ value, onChange }) {
             aria-label={option.label}
             aria-pressed={on}
             onClick={() => onChange(on ? "" : option.value)}
-            className={`inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-[13px] transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] transition-colors ${
               on
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-foreground/20 text-foreground hover:border-primary/50"

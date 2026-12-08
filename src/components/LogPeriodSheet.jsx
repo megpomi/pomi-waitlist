@@ -110,7 +110,7 @@ export default function LogPeriodSheet({ open, onOpenChange, onSaved }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] overflow-y-auto rounded-[3px] border-border sm:max-w-lg">
+      <DialogContent className="max-h-[92vh] overflow-y-auto rounded-xl border-border sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-heading text-[26px] leading-tight">
             Log your period
@@ -252,7 +252,7 @@ export default function LogPeriodSheet({ open, onOpenChange, onSaved }) {
           <Button
             onClick={submit}
             disabled={saving}
-            className="rounded-[3px] bg-primary py-6 font-heading text-[16px] hover:bg-pomegranate-700"
+            className="rounded-xl bg-primary py-6 font-body text-[15px] font-medium hover:bg-pomegranate-700"
           >
             {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Save entry

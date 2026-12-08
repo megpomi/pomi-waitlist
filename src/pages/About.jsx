@@ -26,7 +26,7 @@ export default function About() {
             </p>
             <Link
               to="/tour"
-              className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-[3px] bg-primary px-6 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
+              className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-xl bg-primary px-6 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700"
             >
               Start the tour
             </Link>
@@ -34,9 +34,9 @@ export default function About() {
         </PublicBand>
 
         <PublicBand tone="ink">
-          <section className="border border-border bg-card p-6 text-center text-foreground sm:p-8">
+          <section className="rounded-3xl border border-border/60 bg-card p-8 text-center text-foreground shadow-lift sm:p-10">
             <Eyebrow className="text-primary">If you're ready</Eyebrow>
-            <h2 className="mt-2 font-heading text-[24px] leading-tight sm:text-[27px]">
+            <h2 className="mt-3 font-heading text-[26px] leading-tight tracking-[-0.015em] sm:text-[32px]">
               If you're ready then start with Pomi.
             </h2>
             <p className="mx-auto mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
@@ -45,7 +45,7 @@ export default function About() {
             </p>
             <Link
               to="/waitlist"
-              className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-[3px] bg-primary px-6 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700"
+              className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-xl bg-primary px-6 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700"
             >
               Start with Pomi
             </Link>

@@ -7,12 +7,17 @@ module.exports = {
   		opacity: Object.fromEntries(Array.from({ length: 101 }, (_, i) => [i, `${i / 100}`])),
   		borderRadius: {
   			lg: 'var(--radius)',
-  			md: 'var(--radius)',
-  			sm: '2px',
-  			xl: '4px',
-  			'2xl': '4px',
-  			'3xl': '4px',
+  			md: 'calc(var(--radius) - 3px)',
+  			sm: 'calc(var(--radius) - 6px)',
+  			xl: 'calc(var(--radius) + 3px)',
+  			'2xl': 'calc(var(--radius) + 9px)',
+  			'3xl': 'calc(var(--radius) + 17px)',
   			full: '9999px'
+  		},
+  		boxShadow: {
+  			soft: '0 1px 2px hsl(var(--foreground) / 0.04), 0 18px 40px -28px hsl(var(--foreground) / 0.22)',
+  			lift: '0 2px 6px hsl(var(--foreground) / 0.05), 0 30px 64px -34px hsl(var(--foreground) / 0.3)',
+  			glow: '0 16px 36px -20px hsl(var(--primary) / 0.6)'
   		},
   		colors: {
   			background: 'hsl(var(--background))',
@@ -55,21 +60,21 @@ module.exports = {
   				foreground: 'hsl(var(--journal-foreground))'
   			},
   			pomegranate: {
-  				50: '#faf2f3',
-  				100: '#f4e6e8',
-  				200: '#e8cdd2',
-  				300: '#d6a8b0',
-  				400: '#bf818d',
-  				500: '#a55c6b',
-  				600: '#7d2638',
-  				700: '#661e2d',
-  				800: '#521825',
-  				900: '#3f131d'
+  				50: '#fbf6f7',
+  				100: '#f6e9ec',
+  				200: '#ecd3d8',
+  				300: '#d9aeb6',
+  				400: '#c2858f',
+  				500: '#a85e6c',
+  				600: '#8c2f3c',
+  				700: '#77262f',
+  				800: '#5c1d25',
+  				900: '#42151b'
   			},
   			ink: {
-  				DEFAULT: '#2c1810',
-  				muted: '#6e5b53',
-  				paper: '#fbf7f0'
+  				DEFAULT: '#221c18',
+  				muted: '#6b5f57',
+  				paper: '#faf6f0'
   			},
   			chart: {
   				'1': 'hsl(var(--chart-1))',

@@ -7,7 +7,7 @@ import PublicBand from "@/components/public/PublicBand";
 import { Eyebrow } from "@/components/alm/Primitives";
 
 const BUTTON =
-  "mt-8 inline-flex h-12 items-center justify-center rounded-full bg-primary px-10 font-heading text-[16px] tracking-wide text-primary-foreground transition-colors hover:bg-pomegranate-700";
+  "mt-8 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700";
 
 // Where the confirmation link in the email lands. The link is the proof that the
 // address is theirs, so this is the moment their place is locked in.

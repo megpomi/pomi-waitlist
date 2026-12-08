@@ -2,11 +2,11 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 // One full-bleed band of a public page. Alternating the tone of each band is
-// what gives the pages their rhythm as you scroll: paper, a pale pomegranate
+// what gives the pages their rhythm as you scroll: cream paper, a pale berry
 // wash, then ink for a closing call to action.
 const TONES = {
   paper: "bg-background",
-  tint: "bg-pomegranate-100",
+  tint: "bg-pomegranate-50",
   ink: "bg-primary text-primary-foreground",
 };
 
@@ -28,7 +28,7 @@ export default function PublicBand({
     <section
       id={id}
       className={cn(
-        "relative isolate overflow-hidden px-5 py-16 sm:px-8 sm:py-20 md:py-24",
+        "relative isolate overflow-hidden px-5 py-16 sm:px-8 sm:py-24 md:py-28",
         TONES[tone] || TONES.paper,
         className
       )}
@@ -36,7 +36,7 @@ export default function PublicBand({
       {glow ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]"
+          className="hero-wash pointer-events-none absolute inset-0 -z-10"
         />
       ) : null}
 

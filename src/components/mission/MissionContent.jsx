@@ -45,10 +45,10 @@ export default function MissionContent({ banded = false, tracksLast = false }) {
       <Block banded={banded} glow>
         <section>
           <Eyebrow className="mb-3 text-primary">Our mission</Eyebrow>
-          <h1 className="font-heading text-[26px] leading-tight tracking-tight sm:text-[30px]">
+          <h1 className="font-heading text-[32px] leading-[1.06] tracking-[-0.02em] sm:text-[42px]">
             Tracking your cycle should give something back.
           </h1>
-          <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-muted-foreground">
             Health data is some of the most personal information there is, and it
             is usually collected for profit - Pomi's purpose is different. We've
             used similar apps and felt uncomfortable for years with the money going
@@ -79,14 +79,14 @@ export default function MissionContent({ banded = false, tracksLast = false }) {
           <ol className="space-y-6">
             {STEPS.map((step, index) => (
               <li key={step.title} className="flex gap-4">
-                <span className="shrink-0 font-heading text-[20px] italic leading-none text-primary">
-                  {index + 1}.
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-body text-[13px] font-semibold text-primary">
+                  {index + 1}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-heading text-[17px] leading-snug">
+                  <h3 className="font-heading text-[18px] leading-snug">
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
                     {step.body}
                   </p>
                 </div>
@@ -117,10 +117,10 @@ export default function MissionContent({ banded = false, tracksLast = false }) {
                   return (
                     <div
                       key={`${cause.value}-${partner.name}`}
-                      className="flex flex-col border border-border bg-card p-5"
+                      className="flex flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-soft"
                     >
                       <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-border bg-secondary text-primary">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
                           <Icon className="h-4 w-4" />
                         </span>
                         <div className="min-w-0">

@@ -24,18 +24,21 @@ export default function WaitlistGives() {
   return (
     <section>
       <Eyebrow className="text-primary">What Pomi gives you</Eyebrow>
-      <h2 className="mt-3 font-heading text-[26px] leading-tight sm:text-[30px]">
+      <h2 className="mt-4 font-heading text-[28px] leading-tight tracking-[-0.015em] sm:text-[34px]">
         A thoughtful way to know your own patterns.
       </h2>
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-8 space-y-4">
         {ITEMS.map((item) => (
-          <div key={item.title} className="border border-border bg-card p-6">
-            <Eyebrow className="text-muted-foreground">{item.eyebrow}</Eyebrow>
-            <h3 className="mt-2 font-heading text-[19px] leading-snug">
+          <div
+            key={item.title}
+            className="rounded-2xl border border-border/80 bg-card p-6 shadow-soft"
+          >
+            <Eyebrow className="text-primary/80">{item.eyebrow}</Eyebrow>
+            <h3 className="mt-2.5 font-heading text-[20px] leading-snug">
               {item.title}
             </h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
               {item.body}
             </p>
           </div>

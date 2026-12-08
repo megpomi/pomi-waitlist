@@ -151,7 +151,7 @@ export default function ImportFromScreenshot({ onImported, autoOpen = false }) {
   return (
     <div className="border border-border bg-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-border text-primary">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border text-primary">
           <Images className="h-5 w-5" />
         </div>
         <div className="min-w-[12rem] flex-1">

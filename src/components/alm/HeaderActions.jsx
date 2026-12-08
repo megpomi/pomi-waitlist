@@ -20,7 +20,7 @@ export default function HeaderActions() {
         aria-label="Your profile"
         // The drawn box stays 32px; the invisible after-padding lifts the touch
         // target to 44px, the size a thumb can reliably hit.
-        className="relative grid h-8 w-8 shrink-0 place-items-center rounded-[3px] border border-foreground/20 text-foreground transition-colors after:absolute after:-inset-[6px] after:content-[''] hover:border-primary/50 hover:text-primary"
+        className="relative grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-foreground/20 text-foreground transition-colors after:absolute after:-inset-[6px] after:content-[''] hover:border-primary/50 hover:text-primary"
       >
         <User className="h-4 w-4" strokeWidth={1.6} />
       </Link>

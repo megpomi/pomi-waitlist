@@ -30,7 +30,7 @@ function Chips({ items }) {
       {items.map((item) => (
         <span
           key={item}
-          className="rounded-[3px] border border-border px-2 py-0.5 text-[12px] text-muted-foreground"
+          className="rounded-full border border-border px-2 py-0.5 text-[12px] text-muted-foreground"
         >
           {item}
         </span>
@@ -100,12 +100,12 @@ export default function WaitlistEntry({ entry }) {
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {entry.news_opt_in ? (
-          <span className="rounded-[3px] bg-secondary px-2 py-0.5 text-[12px] text-secondary-foreground">
+          <span className="rounded-full bg-secondary px-2 py-0.5 text-[12px] text-secondary-foreground">
             Wants launch news
           </span>
         ) : null}
         {entry.survey_opt_in ? (
-          <span className="rounded-[3px] bg-secondary px-2 py-0.5 text-[12px] text-secondary-foreground">
+          <span className="rounded-full bg-secondary px-2 py-0.5 text-[12px] text-secondary-foreground">
             Answered questions
           </span>
         ) : null}

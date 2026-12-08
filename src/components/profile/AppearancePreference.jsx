@@ -38,7 +38,7 @@ export default function AppearancePreference() {
               type="button"
               onClick={() => choose(option.value)}
               aria-pressed={on}
-              className={`rounded-[3px] border px-4 py-2 text-[13px] transition-colors ${
+              className={`rounded-full border px-4 py-2 text-[13px] transition-colors ${
                 on
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-foreground/20 text-foreground hover:border-primary/50"

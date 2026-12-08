@@ -1,8 +1,8 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-// The recurring Almanac pieces: a small caps label, a hairline, serif buttons
-// and square chips. Everything else in the app is built from these.
+// The recurring pieces: a small caps label, a hairline, rounded buttons and
+// pill chips. Everything else in the app is built from these.
 
 export function Eyebrow({ children, className = "" }) {
   return (
@@ -26,10 +26,10 @@ export function AlmButton({
       type={type}
       {...props}
       className={cn(
-        "h-12 w-full rounded-[3px] font-heading text-[16px] tracking-wide transition-[transform,background-color] duration-200 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
+        "h-12 w-full rounded-xl px-6 font-body text-[15px] font-medium transition-[transform,background-color,box-shadow] duration-200 active:scale-[0.99] disabled:pointer-events-none disabled:opacity-50",
         variant === "primary"
-          ? "bg-primary text-primary-foreground hover:bg-pomegranate-700"
-          : "border border-foreground/25 bg-transparent text-foreground hover:bg-secondary",
+          ? "bg-primary text-primary-foreground shadow-glow hover:bg-pomegranate-700"
+          : "border border-border bg-card text-foreground shadow-soft hover:bg-secondary",
         className
       )}
     >
@@ -44,10 +44,10 @@ export function AlmChip({ on = false, children, className = "", ...props }) {
       type="button"
       {...props}
       className={cn(
-        "rounded-[3px] border px-3 py-1.5 text-[13px] transition-colors duration-200 disabled:opacity-50",
+        "rounded-full border px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-200 disabled:opacity-50",
         on
           ? "border-primary bg-primary text-primary-foreground"
-          : "border-foreground/20 bg-transparent text-foreground hover:border-primary/50",
+          : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-accent",
         className
       )}
     >
@@ -59,8 +59,8 @@ export function AlmChip({ on = false, children, className = "", ...props }) {
 // A numbered section of an entry, the way Almanac lays out its log.
 export function AlmSection({ n, title, children, description, className = "" }) {
   return (
-    <section className={cn("border-b border-border px-6 py-6", className)}>
-      <h2 className="mb-4 font-heading text-[18px] leading-snug">
+    <section className={cn("border-b border-border/70 px-6 py-6", className)}>
+      <h2 className="mb-4 font-heading text-[20px] leading-snug tracking-[-0.01em]">
         {n ? (
           <span className="mr-2 italic text-primary">{n}.</span>
         ) : null}
@@ -80,7 +80,10 @@ export function AlmCard({ children, className = "", as: Tag = "div", ...props })
   return (
     <Tag
       {...props}
-      className={cn("border border-border bg-card p-6", className)}
+      className={cn(
+        "rounded-2xl border border-border/80 bg-card p-6 shadow-soft",
+        className
+      )}
     >
       {children}
     </Tag>

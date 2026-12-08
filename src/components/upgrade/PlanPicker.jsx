@@ -19,7 +19,7 @@ export default function PlanPicker({ onSubscribe, disabled, loading }) {
             key={key}
             type="button"
             onClick={() => setCadence(key)}
-            className={`flex-1 rounded-[2px] py-2 font-heading text-[14px] capitalize transition ${
+            className={`flex-1 rounded-lg py-2 font-heading text-[14px] capitalize transition ${
               cadence === key
                 ? "bg-white text-pomegranate-700 shadow-sm"
                 : "text-pomegranate-500 hover:text-pomegranate-700"
@@ -47,7 +47,7 @@ export default function PlanPicker({ onSubscribe, disabled, loading }) {
       <Button
         onClick={() => onSubscribe(cadence)}
         disabled={disabled || loading}
-        className="mt-5 w-full rounded-[3px] bg-primary py-6 font-heading text-[16px] hover:bg-pomegranate-700"
+        className="mt-5 w-full rounded-xl bg-primary py-6 font-body text-[15px] font-medium hover:bg-pomegranate-700"
       >
         <Sparkles className="mr-2 h-4 w-4" />
         {loading ? "Starting…" : "Start ad-free"}
