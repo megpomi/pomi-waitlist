@@ -12,6 +12,7 @@ import CalendarMock from "@/components/tour/mocks/CalendarMock";
 import NewsMock from "@/components/tour/mocks/NewsMock";
 import DonationsMock from "@/components/tour/mocks/DonationsMock";
 import { Eyebrow } from "@/components/alm/Primitives";
+import { TRACKS_NOTE } from "@/components/privacy/tracksContent";
 
 // What Pomi looks like from the inside, for people who have not signed up yet.
 // The plates are rebuilt in the app's own style, so nothing here shows a real
@@ -170,6 +171,12 @@ export default function Tour() {
               .
             </p>
           </section>
+        </PublicBand>
+
+        <PublicBand className="py-10 sm:py-12 md:py-12">
+          <p className="mx-auto max-w-2xl text-center text-[12.5px] leading-relaxed text-muted-foreground">
+            {TRACKS_NOTE}
+          </p>
         </PublicBand>
       </main>
 

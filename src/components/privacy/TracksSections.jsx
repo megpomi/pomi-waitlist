@@ -1,12 +1,11 @@
 import React from "react";
 import {
-  TRACKS_NOTE,
   TRACKS_SECTIONS,
   trackSlug,
 } from "@/components/privacy/tracksContent";
 
-// The four explanations of what Pomi keeps and why, plus the medical note, so
-// the mission page and the public Privacy page say exactly the same thing.
+// The four explanations of what Pomi keeps and why, so the public Privacy page
+// reads as one run of prose.
 export default function TracksSections() {
   return (
     <>
@@ -26,10 +25,6 @@ export default function TracksSections() {
           </section>
         ))}
       </div>
-
-      <p className="mt-10 border-t border-border/70 pt-6 text-[13px] leading-relaxed text-muted-foreground">
-        {TRACKS_NOTE}
-      </p>
     </>
   );
 }
