@@ -46,17 +46,18 @@ export default function MissionContent({ banded = false, tracksLast = false }) {
         <section>
           <Eyebrow className="mb-3 text-primary">Our mission</Eyebrow>
           <h1 className="font-heading text-[32px] leading-[1.06] tracking-[-0.02em] sm:text-[42px]">
-            Tracking your cycle should give something back.
+            Tracking should really be giving something back.
           </h1>
           <p className="mt-4 max-w-lg text-[15.5px] leading-relaxed text-muted-foreground">
             Health data is some of the most personal information there is, and it
             is usually collected for profit - Pomi's purpose is different. We've
             used similar apps and felt uncomfortable for years with the money going
-            to sit in someone's bank account. Our founder wanted an inclusive
-            women's health app, one that would generate donations to accelerate
-            women's health research. Pomi's mission is to direct more funds to seven
-            causes via the charities given below, chosen to help women as well as
-            those similarly impacted.
+            to sit in someone's bank account. Our founder had an idea for an
+            inclusive health tracking app, one that would generate donations to
+            accelerate women's health research and work for all stages of hormone
+            journeys. Pomi's mission is to direct more funding towards seven causes
+            given below, chosen to help not only women but all those facing similar
+            impacts.
           </p>
 
           <MissionPillars className="mt-6" />
