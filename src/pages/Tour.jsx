@@ -12,7 +12,6 @@ import CalendarMock from "@/components/tour/mocks/CalendarMock";
 import NewsMock from "@/components/tour/mocks/NewsMock";
 import DonationsMock from "@/components/tour/mocks/DonationsMock";
 import { Eyebrow } from "@/components/alm/Primitives";
-import Pomegranate from "@/components/alm/Pomegranate";
 
 // What Pomi looks like from the inside, for people who have not signed up yet.
 // The plates are rebuilt in the app's own style, so nothing here shows a real
@@ -25,29 +24,19 @@ export default function Tour() {
 
       <main className="flex-1">
         <PublicBand glow width="wide">
-          <section className="flex items-start justify-between gap-10">
-            <div>
-              <Eyebrow className="mb-3 text-primary">The tour</Eyebrow>
-              <h1 className="font-heading text-[30px] leading-[1.08] tracking-tight sm:text-[38px]">
-                What Pomi looks like, screen by screen.
-              </h1>
-              <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
-                The setup that makes Pomi personal to you and your health journey,
-                your day at a glance, the monthly view of your cycle to check back
-                in, the relevant news stories and research articles selected for you,
-                the donation fund you build to care for others by caring for
-                yourself. Below, each one is shown with example entries, so you can
-                see what the app holds and what it is before making your account.
-              </p>
-            </div>
-
-            <span className="relative hidden shrink-0 place-items-center rounded-full bg-pomegranate-50 p-5 ring-1 ring-pomegranate-100 sm:grid">
-              <span
-                aria-hidden="true"
-                className="mark-halo pointer-events-none absolute -inset-8 rounded-full blur-2xl"
-              />
-              <Pomegranate className="relative" size="clamp(120px, 18vw, 180px)" />
-            </span>
+          <section>
+            <Eyebrow className="mb-3 text-primary">The tour</Eyebrow>
+            <h1 className="font-heading text-[30px] leading-[1.08] tracking-tight sm:text-[38px]">
+              What Pomi looks like, screen by screen.
+            </h1>
+            <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-muted-foreground">
+              The setup that makes Pomi personal to you and your health journey,
+              your day at a glance, the monthly view of your cycle to check back
+              in, the relevant news stories and research articles selected for you,
+              the donation fund you build to care for others by caring for
+              yourself. Below, each one is shown with example entries, so you can
+              see what the app holds and what it is before making your account.
+            </p>
           </section>
         </PublicBand>
 
