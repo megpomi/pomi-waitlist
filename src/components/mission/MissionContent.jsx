@@ -39,7 +39,11 @@ function Block({ banded, tone = "paper", glow = false, children }) {
   );
 }
 
-export default function MissionContent({ banded = false, tracksLast = false }) {
+export default function MissionContent({
+  banded = false,
+  tracksLast = false,
+  beforeCauses = null,
+}) {
   return (
     <>
       <Block banded={banded} glow>
@@ -98,6 +102,8 @@ export default function MissionContent({ banded = false, tracksLast = false }) {
       </Block>
 
       {banded ? null : <Rule className="my-7" />}
+
+      {beforeCauses}
 
       <Block banded={banded} tone={tracksLast ? "paper" : "tint"}>
         {banded ? (
