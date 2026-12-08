@@ -55,9 +55,9 @@ export default function MissionContent({ banded = false, tracksLast = false }) {
             to sit in someone's bank account. Our founder had an idea for an
             inclusive health tracking app, one that would generate donations to
             accelerate women's health research and work for all stages of hormone
-            journeys. Pomi's mission is to direct more funding towards seven causes
-            given below, chosen to help not only women but all those facing similar
-            impacts.
+            journeys. Pomi's mission is to direct more funding to the seven causes
+            given below, chosen to help not only women but all those who are facing
+            similar impacts.
           </p>
 
           <MissionPillars className="mt-6" />
