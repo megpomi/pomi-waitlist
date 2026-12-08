@@ -16,7 +16,7 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
       transition={{ duration: 0.45, ease: "easeInOut" }}
     >
       <PublicBand glow>
-        <div className="flex items-start justify-between gap-6">
+        <div className="flex items-center gap-5">
           <div>
             <Eyebrow className="text-primary">The waitlist</Eyebrow>
             <h1 className="mt-4 font-heading text-[36px] leading-[1.04] tracking-[-0.02em] sm:text-[48px]">
