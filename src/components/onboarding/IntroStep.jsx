@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
@@ -87,6 +87,12 @@ export default function IntroStep() {
                   <AlmButton onClick={() => navigate("/about")}>
                     Learn more
                   </AlmButton>
+                  <Link
+                    to="/waitlist"
+                    className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-6 font-body text-[15px] font-medium text-foreground shadow-soft transition-colors hover:bg-secondary"
+                  >
+                    Join the waitlist
+                  </Link>
                 </div>
               </motion.div>
             )}

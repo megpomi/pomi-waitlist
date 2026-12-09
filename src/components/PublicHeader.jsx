@@ -20,6 +20,12 @@ export default function PublicHeader() {
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <PomiLogo />
         <nav className="flex items-center gap-1 text-[13px] sm:gap-1.5">
+          <Link
+            to="/waitlist"
+            className="rounded-full bg-primary px-2.5 py-1.5 text-[12px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700 sm:px-3.5 sm:py-2 sm:text-[13px]"
+          >
+            Join the waitlist
+          </Link>
           <Link to="/about" className={`hidden sm:block ${LINK}`}>
             Our mission
           </Link>
