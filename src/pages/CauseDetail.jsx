@@ -5,15 +5,17 @@ import { base44 } from "@/api/base44Client";
 import AppHeader from "@/components/AppHeader";
 import BackLink from "@/components/alm/BackLink";
 import { charityByValue } from "@/lib/charities";
-import { donationTotals, splitByCause } from "@/lib/donations";
+import { splitByCause } from "@/lib/donations";
 import { currencyOf, formatMoney } from "@/lib/currency";
 import useIsSubscriber from "@/hooks/use-is-subscriber";
+import useDonationTotals from "@/hooks/use-donation-totals";
 
 export default function CauseDetail() {
   const { causeValue } = useParams();
   const cause = charityByValue(causeValue);
   const [user, setUser] = useState(null);
   const subscriber = useIsSubscriber();
+  const totals = useDonationTotals(user, subscriber);
 
   useEffect(() => {
     base44.auth
@@ -40,7 +42,6 @@ export default function CauseDetail() {
 
   const Icon = cause.icon;
   const money = (value) => formatMoney(value, currencyOf(user));
-  const totals = donationTotals(user, subscriber);
   const shareFor = (pot) =>
     splitByCause(user, pot).find((s) => s.value === cause.value)?.amount;
   const allTime = shareFor(totals.allTime);

@@ -1,0 +1,55 @@
+{
+  "name": "AdView",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "title": "User",
+      "description": "The app user this ad view belongs to, written by the server from the caller's session."
+    },
+    "day": {
+      "type": "string",
+      "title": "Day",
+      "description": "UTC day key (yyyy-MM-dd). At most one ad view per user per day."
+    },
+    "month": {
+      "type": "string",
+      "title": "Month",
+      "description": "UTC month key (yyyy-MM) the ad view counts towards."
+    }
+  },
+  "required": [
+    "user_id",
+    "day",
+    "month"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,14 +1,15 @@
 import React from "react";
-import { AD_REVENUE_PER_VISIT, donationTotals } from "@/lib/donations";
+import { AD_REVENUE_PER_VISIT } from "@/lib/donations";
 import DonationCauses from "@/components/donations/DonationCauses";
 import { currencyOf, formatMoney } from "@/lib/currency";
 import useIsSubscriber from "@/hooks/use-is-subscriber";
+import useDonationTotals from "@/hooks/use-donation-totals";
 import { Eyebrow } from "@/components/alm/Primitives";
 
 export default function DonationTracker({ user }) {
   const money = (value) => formatMoney(value, currencyOf(user));
   const subscriber = useIsSubscriber();
-  const totals = donationTotals(user, subscriber);
+  const totals = useDonationTotals(user, subscriber);
   const subscribed = totals.mode === "subscription";
 
   const countLabel = (count) =>

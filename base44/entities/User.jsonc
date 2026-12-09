@@ -53,8 +53,15 @@
     },
     "ad_views_by_month": {
       "type": "object",
-      "description": "Ad-supported visits per calendar month, keyed \"YYYY-MM\". Each visit adds one ad view.",
-      "default": {}
+      "description": "Legacy ad-view counter. Ad views are now recorded server-side in AdView rows; locked so a user cannot write their own donation figures.",
+      "default": {},
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "notify_email": {
       "type": "boolean",

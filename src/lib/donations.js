@@ -68,17 +68,13 @@ export const countContributionDays = (logs, dailyLogs) => {
 
 // --- ad-funded donations (free plan) ---
 
-const viewsByMonth = (user) => user?.ad_views_by_month || {};
-
-export const adViewsThisMonth = (user) => viewsByMonth(user)[monthKey()] || 0;
-
-export const adViewsAllTime = (user) =>
-  Object.values(viewsByMonth(user)).reduce(
-    (total, views) => total + (Number(views) || 0),
-    0
-  );
+// The month key the server stamps on each ad view row, in UTC.
+export const utcMonthKey = (date = new Date()) =>
+  `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
 
 // One ad view per app visit, recorded once per browser session for ad-supported users.
+// The count itself is written by the server (recordAdVisit) into rows the browser can read but
+// never create, so the donation pot cannot be fabricated from the client.
 // `subscriber` is the server-derived ad-free flag (useIsSubscriber), not a User field.
 export const recordAdVisit = async (user, subscriber) => {
   if (!user || subscriber || sessionStorage.getItem(VISIT_KEY)) {
@@ -86,19 +82,13 @@ export const recordAdVisit = async (user, subscriber) => {
   }
   sessionStorage.setItem(VISIT_KEY, "1");
 
-  const key = monthKey();
-  const ad_views_by_month = {
-    ...viewsByMonth(user),
-    [key]: (viewsByMonth(user)[key] || 0) + 1,
-  };
-
   try {
-    await base44.auth.updateMe({ ad_views_by_month });
-    return { ...user, ad_views_by_month };
+    await base44.functions.invoke("recordAdVisit", {});
   } catch (e) {
     console.error("Couldn't record this visit's ad view", e);
-    return user;
   }
+
+  return user;
 };
 
 // --- subscription donations (ad-free plans) ---
@@ -120,7 +110,8 @@ const subscriptionDays = (user, subscriber, { thisMonth = false } = {}) => {
 };
 
 // The revenue this user's activity generated, and the donation pot (20% of it) that follows.
-export const donationTotals = (user, subscriber) => {
+// `adViews` is the server-recorded count ({thisMonth, allTime}) for ad-supported users.
+export const donationTotals = (user, subscriber, adViews = null) => {
   let mode;
   let thisMonthCount;
   let allTimeCount;
@@ -135,8 +126,8 @@ export const donationTotals = (user, subscriber) => {
     allTimeRevenue = allTimeCount * SUBSCRIPTION_REVENUE_PER_DAY;
   } else {
     mode = "ads";
-    thisMonthCount = adViewsThisMonth(user);
-    allTimeCount = adViewsAllTime(user);
+    thisMonthCount = adViews?.thisMonth || 0;
+    allTimeCount = adViews?.allTime || 0;
     thisMonthRevenue = thisMonthCount * AD_REVENUE_PER_VISIT;
     allTimeRevenue = allTimeCount * AD_REVENUE_PER_VISIT;
   }
