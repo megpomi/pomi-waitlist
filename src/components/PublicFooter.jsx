@@ -13,12 +13,6 @@ export default function PublicFooter() {
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-6 py-10 text-center text-[12.5px] text-muted-foreground sm:flex-row sm:justify-between sm:text-left">
         <p>© {new Date().getFullYear()} Pomi · Not a medical device</p>
         <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <Link to="/about" className={LINK}>
-            Our mission
-          </Link>
-          <Link to="/tour" className={LINK}>
-            The tour
-          </Link>
           <Link to="/privacy" className={LINK}>
             Privacy
           </Link>

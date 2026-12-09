@@ -32,12 +32,6 @@ export default function PublicHeader() {
           <Link to="/tour" className={`hidden sm:block ${LINK}`}>
             The tour
           </Link>
-          <Link to="/privacy" className={`hidden sm:block ${LINK}`}>
-            Privacy
-          </Link>
-          <Link to="/contact" className={`hidden sm:block ${LINK}`}>
-            Contact us
-          </Link>
           <ThemeToggle />
         </nav>
       </div>
