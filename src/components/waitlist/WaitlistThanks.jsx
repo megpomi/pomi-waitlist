@@ -57,11 +57,11 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
         <WaitlistNext />
       </PublicBand>
 
-      <TourInvite className="border-t border-border" />
-
       <PublicBand tone="tint">
         <WaitlistShare />
       </PublicBand>
+
+      <TourInvite className="border-t border-border" />
     </motion.div>
   );
 }
