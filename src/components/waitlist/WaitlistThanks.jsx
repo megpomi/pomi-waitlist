@@ -6,6 +6,7 @@ import { Eyebrow } from "@/components/alm/Primitives";
 import WaitlistNext from "@/components/waitlist/WaitlistNext";
 import WaitlistShare from "@/components/waitlist/WaitlistShare";
 import WaitlistInstagram from "@/components/waitlist/WaitlistInstagram";
+import WaitlistQuestionnaire from "@/components/waitlist/WaitlistQuestionnaire";
 import TourInvite from "@/components/public/TourInvite";
 
 // Shown the moment they join: they are in, and there is an optional next step.
@@ -48,23 +49,9 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
         </div>
       </PublicBand>
 
-      <WaitlistInstagram />
+      <WaitlistQuestionnaire onAnswerQuestions={onAnswerQuestions} />
 
-      <PublicBand tone="tint">
-        <div className="max-w-md">
-          <h2 className="font-heading text-[22px] leading-snug tracking-[-0.01em] sm:text-[26px]">
-            Would you like to help in the development of Pomi by answering a few
-            questions?
-          </h2>
-          <button
-            type="button"
-            onClick={onAnswerQuestions}
-            className="mt-5 inline-flex h-12 items-center justify-center rounded-xl bg-primary px-8 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700"
-          >
-            Answer the questions
-          </button>
-        </div>
-      </PublicBand>
+      <WaitlistInstagram />
 
       <TourInvite className="border-t border-border" />
 
