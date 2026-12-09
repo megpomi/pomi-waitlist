@@ -22,7 +22,7 @@ export default function PublicHeader() {
         <nav className="flex items-center gap-1 text-[13px] sm:gap-1.5">
           <Link
             to="/waitlist"
-            className="rounded-full bg-primary px-2.5 py-1.5 text-[12px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700 sm:px-3.5 sm:py-2 sm:text-[13px]"
+            className="rounded-full bg-pomegranate-50 px-2.5 py-1.5 text-[12px] font-medium text-primary ring-1 ring-pomegranate-100 transition-colors hover:text-pomegranate-700 sm:px-3.5 sm:py-2 sm:text-[13px]"
           >
             Join the waitlist
           </Link>

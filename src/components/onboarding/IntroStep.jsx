@@ -89,7 +89,7 @@ export default function IntroStep() {
                   </AlmButton>
                   <Link
                     to="/waitlist"
-                    className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-border bg-card px-6 font-body text-[15px] font-medium text-foreground shadow-soft transition-colors hover:bg-secondary"
+                    className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-pomegranate-100 bg-pomegranate-50 px-6 font-body text-[15px] font-medium text-primary shadow-soft transition-colors hover:text-pomegranate-700"
                   >
                     Join the waitlist
                   </Link>
