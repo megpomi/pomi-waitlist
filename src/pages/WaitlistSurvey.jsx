@@ -13,6 +13,7 @@ import {
   recallWaitlistForm,
   rememberSurveyAnswers,
 } from "@/lib/waitlistDraft";
+import { requestFormToken } from "@/lib/waitlistToken";
 
 const EMPTY = {
   life_stage: "",
@@ -111,7 +112,13 @@ export default function WaitlistSurvey() {
     setError("");
     setSending(true);
     try {
+      const formToken = await requestFormToken();
+      if (!formToken) {
+        setError("We couldn't save your answers. Please try again.");
+        return;
+      }
       const response = await base44.functions.invoke("submitWaitlistSignup", {
+        form_token: formToken,
         name: [form.first_name, form.last_name].filter(Boolean).join(" "),
         location: [form.city, form.country].filter(Boolean).join(", "),
         first_name: form.first_name,

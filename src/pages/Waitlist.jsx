@@ -10,6 +10,7 @@ import WaitlistGives from "@/components/waitlist/WaitlistGives";
 import WaitlistSteps from "@/components/waitlist/WaitlistSteps";
 import WaitlistShare from "@/components/waitlist/WaitlistShare";
 import { rememberWaitlistForm } from "@/lib/waitlistDraft";
+import { requestFormToken } from "@/lib/waitlistToken";
 
 const EMPTY = {
   first_name: "",
@@ -34,7 +35,13 @@ export default function Waitlist() {
     setError("");
     setSending(true);
     try {
+      const formToken = await requestFormToken();
+      if (!formToken) {
+        setError("We couldn't start your signup. Please try again.");
+        return;
+      }
       const response = await base44.functions.invoke("submitWaitlistSignup", {
+        form_token: formToken,
         // The joined name and place are sent as well, so the entry still reads
         // the same wherever the full name is shown.
         name: [form.first_name, form.last_name].filter(Boolean).join(" "),

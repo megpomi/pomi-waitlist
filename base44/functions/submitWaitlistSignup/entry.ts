@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import { callerIdentity, withinLimit } from '../../shared/rateLimit.ts';
 import { greetingName } from '../../shared/waitlist.ts';
+import { issueFormToken, useFormToken } from '../../shared/waitlistToken.ts';
 
 // Public waitlist form: anyone can join without an account. Entries are stored
 // admin-only; only the shape is validated here and nothing else is trusted.
@@ -110,6 +111,32 @@ export default async function (req: Request): Promise<Response> {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
 
+    // The form opens by asking for a token. Handing one out is capped for the
+    // caller and for the app, so the number of confirmation mails the public can
+    // trigger per hour is bounded, and a scripted request without a fresh token
+    // can never make the app mail an address the form never collected.
+    if (body?.issue_token === true) {
+      const callerToken = await withinLimit(base44, {
+        kind: 'waitlist-form-token',
+        identity: callerIdentity(req, null),
+        limit: 6,
+        windowMinutes: 60,
+      });
+      const everyToken = await withinLimit(base44, {
+        kind: 'waitlist-form-token-total',
+        identity: 'app',
+        limit: 60,
+        windowMinutes: 60,
+      });
+      if (!callerToken.allowed || !everyToken.allowed) {
+        return Response.json(
+          { error: 'The waitlist is very busy right now. Please try again shortly.' },
+          { status: 429 }
+        );
+      }
+      return Response.json({ token: await issueFormToken(base44) });
+    }
+
     // The optional questions are saved one answer at a time, so someone who
     // leaves partway through keeps what they gave. Those saves only ever top up
     // an entry that already exists.
@@ -147,10 +174,19 @@ export default async function (req: Request): Promise<Response> {
       return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 });
     }
 
+    // Joining spends the token the form was given; the answer saves behind the
+    // questions never mail anything, so they need none.
+    if (!partial && !(await useFormToken(base44, body?.form_token))) {
+      return Response.json(
+        { error: 'Your form has expired. Please try joining again.' },
+        { status: 403 }
+      );
+    }
+
     const caller = await withinLimit(base44, {
       kind: partial ? 'waitlist-answers' : 'waitlist',
       identity: callerIdentity(req, null),
-      limit: partial ? 60 : 5,
+      limit: partial ? 60 : 3,
       windowMinutes: 60,
     });
     if (!caller.allowed) {
@@ -168,7 +204,7 @@ export default async function (req: Request): Promise<Response> {
       const everyone = await withinLimit(base44, {
         kind: 'waitlist-total',
         identity: 'app',
-        limit: 120,
+        limit: 60,
         windowMinutes: 60,
       });
       if (!everyone.allowed) {
@@ -235,13 +271,13 @@ export default async function (req: Request): Promise<Response> {
     // Nothing else is mailed yet: this first note only carries a one-click
     // confirmation link, and the thank you follows once that link is used, so no
     // mail ever reaches an inbox whose owner has not asked for it. The greeting
-    // is stripped to letters only, one inbox is asked at most once a day however
+    // is stripped to letters only, one inbox is asked at most once a month however
     // often it is submitted, and a send that fails never undoes the signup.
     const mailing = await withinLimit(base44, {
       kind: 'waitlist-confirm-email',
       identity: email,
       limit: 1,
-      windowMinutes: 1440,
+      windowMinutes: 43200,
     });
     if (mailing.allowed) {
       try {
