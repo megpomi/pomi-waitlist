@@ -53,11 +53,11 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
 
       <WaitlistInstagram />
 
-      <TourInvite className="border-t border-border" />
-
       <PublicBand>
         <WaitlistNext />
       </PublicBand>
+
+      <TourInvite className="border-t border-border" />
 
       <PublicBand tone="tint">
         <WaitlistShare />
