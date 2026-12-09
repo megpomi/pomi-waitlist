@@ -16,10 +16,8 @@ export default function TracksSections() {
             id={trackSlug(section.title)}
             className="scroll-mt-28"
           >
-            <h2 className="font-heading text-[21px] leading-snug tracking-[-0.01em]">
-              {section.title}
-            </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.75] text-muted-foreground">
+            <h2 className="eyebrow text-muted-foreground">{section.title}</h2>
+            <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">
               {section.body}
             </p>
           </section>
