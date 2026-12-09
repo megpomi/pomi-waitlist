@@ -9,7 +9,7 @@ import { SURVEY_STEPS } from "@/components/waitlist/surveySteps";
 const TITLE = "text-[23px] leading-tight sm:text-[27px]";
 
 const FIELD =
-  "mt-4 w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-[15px] leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/20";
+  "mt-4 w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-[16px] leading-relaxed text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/20 sm:text-[15px]";
 
 // The optional questions, one screen at a time. Every answer can be left blank;
 // the last screen sends them.

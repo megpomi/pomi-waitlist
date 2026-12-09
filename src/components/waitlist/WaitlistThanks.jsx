@@ -35,7 +35,7 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
             {email ? (
               <p className="mt-3 text-[13px] text-muted-foreground">
                 We've saved your spot against{" "}
-                <span className="text-foreground">{email}</span>.
+                <span className="break-words text-foreground">{email}</span>.
               </p>
             ) : null}
           </div>

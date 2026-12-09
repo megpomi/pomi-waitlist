@@ -163,7 +163,7 @@ export default function ContactMessages() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search by name, email or words in the message"
-            className="h-11 w-full rounded-xl border border-input bg-card pl-9 pr-3 text-[14px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+            className="h-11 w-full rounded-xl border border-input bg-card pl-9 pr-3 text-[16px] text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary sm:text-[14px]"
           />
         </div>
 

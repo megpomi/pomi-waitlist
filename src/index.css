@@ -99,6 +99,9 @@
   body {
     /* No rubber-band bounce behind the page in the mobile webview. */
     overscroll-behavior-y: none;
+    /* The page transition slides the whole screen a few pixels sideways; clip
+       keeps that from ever opening a horizontal scroll on a phone. */
+    overflow-x: clip;
   }
 
   body {
