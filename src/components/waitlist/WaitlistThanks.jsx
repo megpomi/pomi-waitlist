@@ -25,8 +25,10 @@ export default function WaitlistThanks({ email, onAnswerQuestions }) {
             </h1>
 
             <p className="mt-5 text-[15.5px] leading-relaxed text-muted-foreground">
-              Thanks for wanting a kinder way to understand hormone changes. We
-              can't wait for you to start using our app.
+              Congratulations! You've joined the Pomi waitlist, so you'll be among
+              the first to hear when the app is ready. Thanks for wanting a kinder
+              way to understand hormone changes. We can't wait for you to start
+              using our app.
             </p>
 
             {email ? (
