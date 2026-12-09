@@ -158,8 +158,7 @@ export default function Contact() {
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                 You can delete your account and all of its data yourself from your
-                profile at any time. For anything else to do with your data, choose
-                "Your data" in your message.
+                profile at any time.
               </p>
             </div>
           </aside>
