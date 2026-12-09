@@ -286,6 +286,27 @@
   color: hsl(var(--foreground) / 0.66);
 }
 
+/* A plate that keeps the light palette even when the app is in dark mode, so a
+   screen rebuilt for the tour reads like one of the captured screenshots. */
+.surface-light {
+  --background: 36 43% 97%;
+  --foreground: 20 15% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 15% 12%;
+  --secondary: 34 32% 94%;
+  --secondary-foreground: 20 15% 18%;
+  --muted: 34 30% 93%;
+  --muted-foreground: 20 9% 44%;
+  --accent: 351 42% 95%;
+  --accent-foreground: 352 52% 32%;
+  --primary: 352 50% 37%;
+  --primary-foreground: 36 45% 98%;
+  --border: 32 24% 89%;
+  --input: 32 22% 86%;
+  --ring: 352 50% 37%;
+  --terra: 12 48% 54%;
+}
+
 /* The drawn marks are line art, so they are painted rather than shown: the
    drawing is the mask, the colour is the ink. Burgundy on paper, and on ink the
    same light tone as the day headline. */
@@ -307,6 +328,12 @@
    tone so it can never fall back to the burgundy ink of the light theme. */
 .dark .hero-mark {
   background-color: hsl(38 40% 92%);
+}
+
+/* Inside a light plate the mark keeps its burgundy ink, whichever theme the
+   visitor is reading in. */
+.dark .surface-light .pom-mark {
+  background-color: hsl(var(--primary));
 }
 
 .dark .hover\:bg-pomegranate-700:hover {
