@@ -34,7 +34,9 @@ const EMPTY = {
 export default function WaitlistSurvey() {
   const { state } = useLocation();
   const navigate = useNavigate();
-  const form = state?.form || recallWaitlistForm();
+  // Read once: a fresh copy on every render would restart the background save
+  // below each time the page redrew, firing a request per keystroke.
+  const [form] = useState(() => state?.form || recallWaitlistForm());
 
   const [answers, setAnswers] = useState(() =>
     form?.email ? { ...EMPTY, ...recallSurveyAnswers(form.email) } : EMPTY

@@ -27,11 +27,15 @@ export default async function (req: Request): Promise<Response> {
       );
     }
 
-    // The link works once: the code is cleared as the address is marked
-    // confirmed, so a second click can never send a second mail.
+    // The link keeps working: a second click, or a mail client that opens the
+    // link before the person does, still lands on a confirmed place instead of
+    // an error. Only the first confirmation marks the entry and sends the note.
+    if (record.confirmed_at) {
+      return Response.json({ ok: true, already: true });
+    }
+
     await base44.asServiceRole.entities.WaitlistSignup.update(record.id, {
       confirmed_at: new Date().toISOString(),
-      confirm_token: '',
     });
 
     // The thank you only goes to an address whose owner has just proved it is

@@ -104,6 +104,7 @@ export default function WaitlistSurveyFlow({
             type="button"
             variant="outline"
             onClick={() => goTo(Math.max(index - 1, 0))}
+            disabled={index === 0}
             className={index === 0 ? "invisible" : ""}
           >
             Back

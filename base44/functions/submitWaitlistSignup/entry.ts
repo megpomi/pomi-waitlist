@@ -188,7 +188,9 @@ export default async function (req: Request): Promise<Response> {
       city,
       country,
       news_opt_in: body?.news_opt_in !== false,
-      survey_opt_in: body?.survey_opt_in === true,
+      // Only ever set, never cleared: someone who has answered the questions
+      // keeps that mark when they join or top up again.
+      ...(body?.survey_opt_in === true ? { survey_opt_in: true } : {}),
       life_stage: pickOne(body?.life_stage, ONE_OF.life_stage),
       help_with: pickOne(body?.help_with, ONE_OF.help_with),
       hardest_now: pickOne(body?.hardest_now, ONE_OF.hardest_now),
