@@ -51,7 +51,7 @@ export default function Contact() {
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-8 sm:px-8 sm:py-12">
         <div className="mb-8">
-          <span className="text-xs font-medium uppercase tracking-[0.18em] text-pomegranate-400">
+          <span className="text-xs font-medium uppercase tracking-[0.18em] text-primary">
             Contact us
           </span>
           <h1 className="mt-2 font-heading text-[32px] leading-tight tracking-tight sm:text-[40px]">
