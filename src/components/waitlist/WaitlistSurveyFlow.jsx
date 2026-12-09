@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Loader2 } from "lucide-react";
-import { AlmButton, AlmChip } from "@/components/alm/Primitives";
+import { AlmButton } from "@/components/alm/Primitives";
 import ChoiceGroup from "@/components/waitlist/ChoiceGroup";
+import SurveyOption from "@/components/waitlist/SurveyOption";
 import SurveyProgress from "@/components/waitlist/SurveyProgress";
 import { SURVEY_STEPS } from "@/components/waitlist/surveySteps";
 
@@ -49,21 +50,19 @@ export default function WaitlistSurveyFlow({
       {step.kind === "yesno" ? (
         <section>
           <h2 className={`font-heading ${TITLE}`}>{step.title}</h2>
-          <div className="mt-4 flex flex-col gap-2">
-            <AlmChip
+          <div className="mt-4 flex flex-col gap-2.5">
+            <SurveyOption
               on={form[step.field] === true}
               onClick={() => onChange(step.field, true)}
-              className="flex min-h-[52px] w-full items-center px-3.5 py-2.5 text-left leading-snug"
             >
               Yes, I'd like to
-            </AlmChip>
-            <AlmChip
+            </SurveyOption>
+            <SurveyOption
               on={form[step.field] === false}
               onClick={() => onChange(step.field, false)}
-              className="flex min-h-[52px] w-full items-center px-3.5 py-2.5 text-left leading-snug"
             >
               Not for now
-            </AlmChip>
+            </SurveyOption>
           </div>
         </section>
       ) : step.kind === "text" ? (

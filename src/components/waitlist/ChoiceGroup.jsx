@@ -1,7 +1,7 @@
 import React from "react";
-import { AlmChip } from "@/components/alm/Primitives";
+import SurveyOption from "@/components/waitlist/SurveyOption";
 
-// One question: a row of chips, single answer or several.
+// One question: a list of options, single answer or several.
 export default function ChoiceGroup({
   title,
   titleClassName = "text-[17px]",
@@ -35,16 +35,16 @@ export default function ChoiceGroup({
           {hint}
         </p>
       ) : null}
-      <div className="mt-4 flex flex-col gap-2">
+      <div className="mt-4 flex flex-col gap-2.5">
         {options.map((option) => (
-          <AlmChip
+          <SurveyOption
             key={option.value}
             on={isOn(option.value)}
+            multi={multi}
             onClick={() => toggle(option.value)}
-            className="flex min-h-[52px] w-full items-center px-3.5 py-2.5 text-left leading-snug"
           >
             {option.label}
-          </AlmChip>
+          </SurveyOption>
         ))}
       </div>
     </section>
