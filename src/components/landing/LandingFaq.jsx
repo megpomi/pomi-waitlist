@@ -64,7 +64,7 @@ export default function LandingFaq() {
         })}
       </div>
 
-      <p className="mt-6 text-[13.5px] leading-relaxed text-muted-foreground">
+      <p className="mt-6 text-center text-[13.5px] leading-relaxed text-muted-foreground">
         Still curious?{" "}
         <Link
           to="/about"

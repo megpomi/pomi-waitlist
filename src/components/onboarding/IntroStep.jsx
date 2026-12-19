@@ -73,6 +73,8 @@ export default function IntroStep() {
           </div>
         </PublicBand>
 
+        <LandingPhoto />
+
         <PublicBand tone="tint" width="narrow">
           <LandingPillars />
 
@@ -95,8 +97,6 @@ export default function IntroStep() {
         </PublicBand>
 
         <GivingSection />
-
-        <LandingPhoto />
 
         <PublicBand width="narrow">
           <LandingFaq />
