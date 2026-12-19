@@ -7,17 +7,17 @@ const PILLARS = [
   {
     icon: Compass,
     title: "Our purpose",
-    text: "Tracking your needs, mental wellbeing or hormone cycles with Pomi generates transparent donations to the causes that matter to you.",
+    text: "To be a conscious and inclusive app for everyone, where tracking your needs, mental wellbeing or hormone cycles builds a donation pot for essential causes.",
   },
   {
     icon: Sparkles,
     title: "Your insights",
-    text: "Your data powers personalised health insights and is never and will never be collected or used for anything else.",
+    text: "Your data powers personalised health insights - and is never, and will never be, collected or used for anything else.",
   },
   {
     icon: Heart,
     title: "Your donations",
-    text: "Select the causes that matter to you and support them with the transparent donations earned through tracking your health with Pomi.",
+    text: "Select the causes that matter to you, and support them with the transparent donations earned through tracking your everyday health with Pomi.",
   },
 ];
 
