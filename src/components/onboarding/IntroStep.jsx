@@ -54,8 +54,7 @@ export default function IntroStep() {
                   Welcome to <span className="italic text-primary">Pomi</span>
                 </h1>
                 <p className="mx-auto mt-4 max-w-sm text-[16px] leading-relaxed text-muted-foreground">
-                  Track to your needs and turn every day
-                  into donations for the causes you choose.
+                  Turn the every day into meaningful donations
                 </p>
                 <Link
                   to="/waitlist"
