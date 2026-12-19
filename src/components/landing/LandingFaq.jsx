@@ -14,7 +14,8 @@ export default function LandingFaq() {
     <div>
       <p className="eyebrow text-primary">FAQ</p>
       <h2 className="mt-3 font-heading text-[38px] leading-[1.02] tracking-[-0.02em] sm:text-[48px]">
-        Straight answers.
+        Your <span className="italic text-primary">questions</span>. The{" "}
+        <span className="italic text-primary">answers</span>.
       </h2>
 
       <div className="mt-9 border-b border-border/80">
