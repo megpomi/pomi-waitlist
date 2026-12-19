@@ -6,15 +6,18 @@ import { Compass, Heart, Sparkles } from "lucide-react";
 const PILLARS = [
   {
     icon: Compass,
-    text: "Our purpose is built on the simple idea that every cycle is powerful and should be used for further good.",
+    title: "Our purpose",
+    text: "Every cycle is powerful, and tracking it should be used for further good.",
   },
   {
     icon: Sparkles,
+    title: "Your insights",
     text: "Your data powers personalised health insights.",
   },
   {
     icon: Heart,
-    text: "Tracking generates transparent donations made to charitable causes important to you.",
+    title: "Your donations",
+    text: "Tracking generates transparent donations to the causes that matter to you.",
   },
 ];
 
@@ -23,13 +26,16 @@ export default function LandingPillars() {
     <div className="grid gap-4 sm:grid-cols-3">
       {PILLARS.map((pillar) => (
         <div
-          key={pillar.text}
+          key={pillar.title}
           className="rounded-2xl border border-border/80 bg-card p-5 shadow-soft"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary">
             <pillar.icon className="h-[18px] w-[18px]" />
           </span>
-          <p className="mt-3.5 text-[13.5px] leading-relaxed text-foreground/85">
+          <h2 className="mt-3.5 font-heading text-[17px] leading-snug text-foreground">
+            {pillar.title}
+          </h2>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
             {pillar.text}
           </p>
         </div>

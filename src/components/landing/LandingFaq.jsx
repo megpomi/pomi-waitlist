@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -62,6 +63,16 @@ export default function LandingFaq() {
           );
         })}
       </div>
+
+      <p className="mt-6 text-[13.5px] leading-relaxed text-muted-foreground">
+        Still curious?{" "}
+        <Link
+          to="/tour"
+          className="font-medium text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+        >
+          Take the tour
+        </Link>
+      </p>
     </div>
   );
 }
