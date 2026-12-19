@@ -7,8 +7,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 // needs and the light/dark switch. It stays pinned with a soft blur, so the
 // pages feel continuous as they scroll. The secondary links step aside on small
 // screens so the row never crowds, but the switch stays put.
-const LINK =
-  "rounded-full px-3 py-2 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground";
+const ACTION_LINK =
+  "rounded-full bg-pomegranate-50 px-2.5 py-1.5 text-[12px] font-medium text-primary ring-1 ring-pomegranate-100 transition-colors hover:text-pomegranate-700 sm:px-3.5 sm:py-2 sm:text-[13px]";
 
 export default function PublicHeader() {
   return (
@@ -22,14 +22,14 @@ export default function PublicHeader() {
         <nav className="flex items-center gap-1 text-[13px] sm:gap-1.5">
           <Link
             to="/waitlist"
-            className="rounded-full bg-pomegranate-50 px-2.5 py-1.5 text-[12px] font-medium text-primary ring-1 ring-pomegranate-100 transition-colors hover:text-pomegranate-700 sm:px-3.5 sm:py-2 sm:text-[13px]"
+            className={ACTION_LINK}
           >
             Join the waitlist
           </Link>
-          <Link to="/about" className={`hidden sm:block ${LINK}`}>
+          <Link to="/about" className={`hidden sm:block ${ACTION_LINK}`}>
             Our mission
           </Link>
-          <Link to="/tour" className={`hidden sm:block ${LINK}`}>
+          <Link to="/tour" className={`hidden sm:block ${ACTION_LINK}`}>
             The tour
           </Link>
           <ThemeToggle />
