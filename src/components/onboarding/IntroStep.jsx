@@ -1,19 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import PublicBand from "@/components/public/PublicBand";
 import Pomegranate from "@/components/alm/Pomegranate";
-import { AlmButton } from "@/components/alm/Primitives";
 import LandingPillars from "@/components/landing/LandingPillars";
 import LandingFaq from "@/components/landing/LandingFaq";
 import LandingPhoto from "@/components/landing/LandingPhoto";
 import GivingSection from "@/components/landing/GivingSection";
 
 export default function IntroStep() {
-  const navigate = useNavigate();
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -78,15 +76,20 @@ export default function IntroStep() {
         <PublicBand tone="tint" width="narrow">
           <LandingPillars />
 
-          <div className="mx-auto mt-8 grid w-full max-w-md gap-3 sm:grid-cols-2">
-            <AlmButton onClick={() => navigate("/about")}>
+          <div className="mx-auto mt-8 flex w-full max-w-md items-center justify-center gap-8">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 font-body text-[14px] font-medium text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
+            >
               Our mission
-            </AlmButton>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
             <Link
               to="/tour"
-              className="flex h-12 w-full items-center justify-center rounded-xl border border-pomegranate-200 bg-card px-6 font-body text-[15px] font-medium text-foreground shadow-soft transition-colors hover:text-pomegranate-700"
+              className="inline-flex items-center gap-1.5 font-body text-[14px] font-medium text-primary underline decoration-1 underline-offset-4 transition-colors hover:text-pomegranate-700"
             >
               The tour
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </PublicBand>
