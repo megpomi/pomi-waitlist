@@ -30,7 +30,7 @@ export default function PomiLogo({
       {showWordmark ? (
         <span
           className={cn(
-            "font-heading leading-none tracking-[-0.01em] text-foreground",
+            "font-heading italic leading-none tracking-[-0.01em] text-primary",
             s.text
           )}
         >
