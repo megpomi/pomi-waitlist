@@ -8,6 +8,8 @@ import Pomegranate from "@/components/alm/Pomegranate";
 import { AlmButton } from "@/components/alm/Primitives";
 import LandingPillars from "@/components/landing/LandingPillars";
 import LandingFaq from "@/components/landing/LandingFaq";
+import LandingPhoto from "@/components/landing/LandingPhoto";
+import GivingSection from "@/components/landing/GivingSection";
 
 export default function IntroStep() {
   const navigate = useNavigate();
@@ -59,32 +61,26 @@ export default function IntroStep() {
               </motion.div>
             )}
 
-            {revealed && (
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.22 }}
-                className="w-full"
-              >
-                <div className="mx-auto mt-9 w-full max-w-xs">
-                  <AlmButton onClick={() => navigate("/about")}>
-                    Learn more
-                  </AlmButton>
-                  <Link
-                    to="/waitlist"
-                    className="mt-3 flex h-12 w-full items-center justify-center rounded-xl border border-pomegranate-100 bg-pomegranate-50 px-6 font-body text-[15px] font-medium text-primary shadow-soft transition-colors hover:text-pomegranate-700"
-                  >
-                    Join the waitlist
-                  </Link>
-                </div>
-              </motion.div>
-            )}
           </div>
         </PublicBand>
 
         <PublicBand tone="tint" width="narrow">
           <LandingPillars />
+
+          <div className="mx-auto mt-8 grid w-full max-w-md gap-3 sm:grid-cols-2">
+            <AlmButton onClick={() => navigate("/about")}>Learn more</AlmButton>
+            <Link
+              to="/waitlist"
+              className="flex h-12 w-full items-center justify-center rounded-xl border border-pomegranate-100 bg-card px-6 font-body text-[15px] font-medium text-primary shadow-soft transition-colors hover:text-pomegranate-700"
+            >
+              Join the waitlist
+            </Link>
+          </div>
         </PublicBand>
+
+        <GivingSection />
+
+        <LandingPhoto />
 
         <PublicBand width="narrow">
           <LandingFaq />

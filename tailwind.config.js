@@ -55,6 +55,7 @@ module.exports = {
   			ring: 'hsl(var(--ring))',
   			symptom: 'hsl(var(--symptom))',
   			terra: 'hsl(var(--terra))',
+  			gold: 'hsl(var(--gold))',
   			journal: {
   				DEFAULT: 'hsl(var(--journal))',
   				foreground: 'hsl(var(--journal-foreground))'
