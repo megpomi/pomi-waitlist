@@ -16,7 +16,7 @@ export default function LandingPhoto() {
       />
       <figcaption className="pointer-events-none absolute inset-x-0 bottom-6 px-5 text-center sm:bottom-8">
         <p className="font-heading text-[22px] italic leading-snug text-pomegranate-50 sm:text-[28px]">
-          Every cycle, further good.
+          Every day, further good.
         </p>
       </figcaption>
     </figure>

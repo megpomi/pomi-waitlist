@@ -7,17 +7,17 @@ const PILLARS = [
   {
     icon: Compass,
     title: "Our purpose",
-    text: "Every cycle is powerful, and tracking it should be used for further good.",
+    text: "Every day is powerful and tracking it should be used for further good.",
   },
   {
     icon: Sparkles,
     title: "Your insights",
-    text: "Your data powers personalised health insights.",
+    text: "Your data powers personalised health insights and is never collected or used for anything else.",
   },
   {
     icon: Heart,
     title: "Your donations",
-    text: "Tracking generates transparent donations to the causes that matter to you.",
+    text: "Tracking your needs, mental wellbeing or hormone cycles generates transparent donations to the causes that matter to you.",
   },
 ];
 
