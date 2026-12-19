@@ -54,8 +54,8 @@ export default function IntroStep() {
                   Welcome to Pomi
                 </h1>
                 <p className="mx-auto mt-4 max-w-sm text-[16px] leading-relaxed text-muted-foreground">
-                  Track your cycle, learn your patterns, and turn every day you
-                  log into donations for the causes you choose.
+                  Track to your needs, learn your health patterns, and turn every day
+                  into donations for the causes you choose.
                 </p>
                 <Link
                   to="/waitlist"
