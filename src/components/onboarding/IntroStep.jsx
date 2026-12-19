@@ -51,7 +51,7 @@ export default function IntroStep() {
                 className="w-full"
               >
                 <h1 className="mt-8 font-heading text-[42px] leading-[1.03] tracking-[-0.02em] sm:text-[56px]">
-                  Welcome to Pomi
+                  Welcome to <span className="italic text-primary">Pomi</span>
                 </h1>
                 <p className="mx-auto mt-4 max-w-sm text-[16px] leading-relaxed text-muted-foreground">
                   Track to your needs and turn every day
