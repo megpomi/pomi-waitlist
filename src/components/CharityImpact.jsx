@@ -9,9 +9,9 @@ export default function CharityImpact() {
         <span className="italic text-pomegranate-100">important causes.</span>
       </h3>
       <p className="mt-3 max-w-md text-[14px] leading-relaxed text-pomegranate-100/85">
-        Pomi is free with ads, or ad-free with a subscription. A share of the
-        revenue earned is donated to your selected nonprofits, supporting women
-        and LGBTQ+ in a range of health areas.
+        Pomi is free with ads, or ad-free with a subscription. Both fund the
+        donations to your selected nonprofits, supporting women and LGBTQ+ in a
+        range of health areas.
       </p>
 
       <div className="mt-6 border-t border-pomegranate-100/25 pt-4">

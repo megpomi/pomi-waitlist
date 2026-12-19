@@ -17,7 +17,7 @@ export default function DonationsMock() {
       <Eyebrow>Your pot</Eyebrow>
       <p className="mt-1 font-heading text-[26px] leading-none">$1.84</p>
       <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-        A proportion of the revenue your activity generated.
+        Built by your activity, all of it donated.
       </p>
 
       <Rule className="my-3" />

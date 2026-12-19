@@ -133,7 +133,7 @@ export default function Tour() {
             lede="Where the money goes."
             flip
             points={[
-              "A share of the revenue your activity generates is set aside in a personal pot.",
+              "Your activity fills a personal donation pot you can watch grow.",
               "Your pot is split between the causes you picked, and you can change those at any time.",
               "Pomi shows the charities behind each cause, so you can read their work yourself.",
             ]}

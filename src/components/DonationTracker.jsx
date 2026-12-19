@@ -1,5 +1,4 @@
 import React from "react";
-import { AD_REVENUE_PER_VISIT } from "@/lib/donations";
 import DonationCauses from "@/components/donations/DonationCauses";
 import { currencyOf, formatMoney } from "@/lib/currency";
 import useIsSubscriber from "@/hooks/use-is-subscriber";
@@ -17,15 +16,12 @@ export default function DonationTracker({ user }) {
       ? `${count} ${count === 1 ? "day" : "days"} subscribed`
       : `${count} ${count === 1 ? "ad view" : "ad views"}`;
 
-  const fromLabel = (revenue, count) =>
-    `from ${money(revenue)} revenue · ${countLabel(count)}`;
-
   return (
     <section>
       <Eyebrow>Your contribution</Eyebrow>
       <p className="mt-2 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-        Track the growth of your donation pot. Revenue is earned from your
-        engagement and is split equally between your chosen causes.
+        Track the growth of your donation pot. Everything in it is split equally
+        between your chosen causes.
       </p>
 
       <div className="mt-5 grid grid-cols-2 divide-x divide-border border-y border-border">
@@ -35,7 +31,7 @@ export default function DonationTracker({ user }) {
             {money(totals.thisMonth)}
           </p>
           <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
-            {fromLabel(totals.thisMonthRevenue, totals.thisMonthCount)}
+            {countLabel(totals.thisMonthCount)}
           </p>
         </div>
         <div className="py-4 pl-4">
@@ -44,7 +40,7 @@ export default function DonationTracker({ user }) {
             {money(totals.allTime)}
           </p>
           <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
-            {fromLabel(totals.allTimeRevenue, totals.allTimeCount)}
+            {countLabel(totals.allTimeCount)}
           </p>
         </div>
       </div>
@@ -53,7 +49,7 @@ export default function DonationTracker({ user }) {
 
       {!subscribed && (
         <p className="mt-4 text-[12px] italic leading-relaxed text-muted-foreground">
-          {`${money(AD_REVENUE_PER_VISIT)} of ad revenue per visit — go ad-free to donate more`}
+          Go ad-free to grow your pot faster.
         </p>
       )}
     </section>

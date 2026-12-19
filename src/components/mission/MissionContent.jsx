@@ -18,8 +18,8 @@ const STEPS = [
     body: `Pomi is free with ads, or ad-free with a subscription. Both earn the app revenue — every ad view and every subscription day counts.`,
   },
   {
-    title: "A proportion of that revenue fills your donation fund",
-    body: "A proportion of the revenue your activity generates is added to your personal donation fund. The rest keeps Pomi running.",
+    title: "That revenue fills your donation fund",
+    body: "The revenue your activity generates is added to your personal donation fund, and you can watch it grow as you track.",
   },
   {
     title: "Your whole fund is donated to your causes",

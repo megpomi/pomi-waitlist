@@ -6,7 +6,7 @@ const STEPS = [
   {
     n: "01",
     title: "Where the money comes from",
-    body: "20% of Pomi's revenue — from subscriptions and from the ads on the free plan — goes into the donation pot. The share is set before launch and published on this page, and it never comes from selling your data.",
+    body: "Pomi is free with ads, or ad-free with a subscription, and both fund the donations. What goes into the pot is set before launch and never comes from selling your data.",
   },
   {
     n: "02",

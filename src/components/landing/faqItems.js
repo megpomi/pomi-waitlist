@@ -23,7 +23,7 @@ export const FAQ_ITEMS = [
   {
     question: "How are donations calculated?",
     answer:
-      "20% of what Pomi earns — from ads on the free plan or from subscriptions — goes into the donation pot, and you split it between the causes you choose. Your dashboard shows exactly what your own tracking has added.",
+      "Your pot is funded by Pomi's revenue — from subscriptions and from the ads on the free plan — and it's split equally between the causes you choose. Your dashboard shows exactly what your own tracking has added, and every quarter we publish the total donated.",
   },
   {
     question: "Is Pomi medical advice or contraception?",
