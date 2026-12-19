@@ -158,7 +158,7 @@ export default function Tour() {
               to="/waitlist"
               className="mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-xl bg-primary px-6 font-body text-[15px] font-medium text-primary-foreground shadow-glow transition-colors hover:bg-pomegranate-700"
             >
-              Start with Pomi
+              Join the waitlist
             </Link>
             <p className="mt-4 text-[12px] text-muted-foreground">
               Prefer the detail first?{" "}

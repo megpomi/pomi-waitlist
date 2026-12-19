@@ -16,7 +16,7 @@ const STEPS = [
   {
     n: "03",
     title: "How you'll know",
-    body: "Your dashboard shows exactly what your own tracking has added. Every quarter we'll publish the total donated, who received it and the receipts. If we miss a quarter, you'll hear it from us first.",
+    body: "Your dashboard shows exactly what your own tracking has added. Every quarter we'll publish the total donated. You can see the impact of your use, and the collective impact of everyone using Pomi.",
   },
 ];
 
@@ -25,7 +25,7 @@ export default function GivingSection() {
     <section className="bg-pomegranate-900 px-5 py-16 text-pomegranate-50 sm:px-8 sm:py-24">
       <div className="mx-auto w-full max-w-3xl">
         <h2 className="font-heading text-[34px] leading-[1.05] tracking-[-0.02em] sm:text-[46px]">
-          How giving will work, in plain numbers
+          How donations work
         </h2>
 
         <ol className="mt-10 space-y-8 sm:mt-12 sm:space-y-9">
@@ -48,9 +48,8 @@ export default function GivingSection() {
 
         <div className="mt-10 border-t border-pomegranate-50/20 pt-6 sm:mt-12">
           <p className="text-[14px] leading-relaxed text-pomegranate-50/70 sm:text-[15px]">
-            Shortlisted cause areas: period poverty, endometriosis research, PMOS
-            research, fertility care, trans aid, and support for survivors of
-            sexual and domestic violence.
+            Shortlisted cause areas: international period poverty, ovarian and cervical cancer research, endometriosis research, PMOS
+            research, fertility care, trans aid, and support for survivors of sexual and domestic violence.
           </p>
         </div>
       </div>
