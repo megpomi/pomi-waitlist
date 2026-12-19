@@ -6,6 +6,8 @@ import PublicFooter from "@/components/PublicFooter";
 import PublicBand from "@/components/public/PublicBand";
 import Pomegranate from "@/components/alm/Pomegranate";
 import { AlmButton } from "@/components/alm/Primitives";
+import LandingPillars from "@/components/landing/LandingPillars";
+import LandingFaq from "@/components/landing/LandingFaq";
 
 export default function IntroStep() {
   const navigate = useNavigate();
@@ -16,22 +18,12 @@ export default function IntroStep() {
     return () => clearTimeout(timer);
   }, []);
 
-  const points = [
-    "Our purpose is built on the simple idea that every cycle is powerful and should be used for further good.",
-    "Your data powers personalised health insights.",
-    "Tracking generates transparent donations made to charitable causes important to you.",
-  ];
-
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <PublicHeader />
 
       <main className="flex flex-1 flex-col">
-        <PublicBand
-          glow
-          width="tight"
-          className="flex flex-1 flex-col justify-center"
-        >
+        <PublicBand glow width="tight">
           <div className="mx-auto flex w-full max-w-lg flex-col items-center text-center">
             <motion.div
               layout
@@ -74,16 +66,7 @@ export default function IntroStep() {
                 transition={{ duration: 0.5, delay: 0.22 }}
                 className="w-full"
               >
-                <ul className="mx-auto mt-9 max-w-sm space-y-4 text-left text-[15px] leading-relaxed">
-                  {points.map((t) => (
-                    <li key={t} className="flex items-start gap-3">
-                      <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mx-auto mt-10 w-full max-w-xs">
+                <div className="mx-auto mt-9 w-full max-w-xs">
                   <AlmButton onClick={() => navigate("/about")}>
                     Learn more
                   </AlmButton>
@@ -97,6 +80,14 @@ export default function IntroStep() {
               </motion.div>
             )}
           </div>
+        </PublicBand>
+
+        <PublicBand tone="tint" width="narrow">
+          <LandingPillars />
+        </PublicBand>
+
+        <PublicBand width="narrow">
+          <LandingFaq />
         </PublicBand>
       </main>
 
